@@ -21,6 +21,7 @@ using System.Net;
 using System.Diagnostics;
 using System.Transactions;
 using NPOI.SS.Formula.Functions;
+using NPOI.SS.UserModel.Charts;
 
 namespace QMS.DataBaseService
 {
@@ -606,7 +607,7 @@ namespace QMS.DataBaseService
 
             return dt;
         }
-        public async Task<string> GetRecListByAPi(string fromdate, string todate, string AgentID)
+        public async Task<string> GetRecListByAPi(string fromdate, string todate, string AgentID , string program)
         {
             string responseBody = string.Empty;
             string Account = UserInfo.AccountID;
@@ -650,7 +651,11 @@ namespace QMS.DataBaseService
                     {
                         agentID = AgentID,
                         fromDate = formattedFromDate,
-                        todate = formattedToDate
+                        todate = formattedToDate,
+                        process=program,
+                        disposition="",
+                        phoneNumber="",
+                        connID=""
                     };
 
                     string jsonPayload = JsonConvert.SerializeObject(requestBody);

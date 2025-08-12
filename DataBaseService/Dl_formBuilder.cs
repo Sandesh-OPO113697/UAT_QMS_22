@@ -925,6 +925,38 @@ namespace QMS.DataBaseService
             }
             return dt;
         }
+
+
+        public async Task<DataTable> GetRoot_Cause_AnalysisAsyncReplica(int ProcessId, int subProcessId)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(UserInfo.Dnycon))
+                {
+                    await conn.OpenAsync();
+
+                    using (SqlCommand cmd = new SqlCommand("EditFormvalue", conn))
+                    {
+
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.CommandTimeout = 0;
+                        cmd.Parameters.AddWithValue("@Operation", "getRouteCauseFormRepolica");
+                        cmd.Parameters.AddWithValue("@processID", ProcessId);
+                        cmd.Parameters.AddWithValue("@SubprocessID", subProcessId);
+                        SqlDataAdapter adpt = new SqlDataAdapter(cmd);
+                        await Task.Run(() => adpt.Fill(dt));
+                    }
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+
+            }
+            return dt;
+        }
         public async Task<int> UpdatedynamicFeilds(DynamicFieldUpdateRequest dt)
         {
             using (SqlConnection conn = new SqlConnection(UserInfo.Dnycon))

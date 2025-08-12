@@ -171,7 +171,7 @@ namespace QMS.Controllers
                     else if (UserInfo.UserType == "SiteAdmin")
                     {
                         HttpContext.Session.SetString("UserType", "SiteAdmin");
-                        return RedirectToAction("DashBoard", "QAManager");
+                        return RedirectToAction("DashBoard", "Admin");
                     }
                     else if (UserInfo.UserType == "Leadership")
                     {

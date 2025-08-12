@@ -162,7 +162,13 @@ namespace QMS.Controllers
             ViewBag.Locations = Location;
             DataSet dt = await dl_FormBuilder.GetSectionFeildAsync();
             var data1 = dt.Tables[0];
-
+            var data2 = dt.Tables[1];
+            var RatingMaste = data2.AsEnumerable().Select(row => new SelectListItem
+            {
+                Value = row["Id"].ToString(),
+                Text = $"{row["RatingName"]}",
+            }).ToList();
+            ViewBag.RatingMaste = RatingMaste;
             var Section_Category = data1.AsEnumerable().Select(row => new SelectListItem
             {
                 Value = row["id"].ToString(),
@@ -633,6 +639,10 @@ namespace QMS.Controllers
                 {
                     Id = row.Field<int>("id"),
                     Category = row.Field<string>("Category"),
+                    Parameters = row.Field<string>("Parameters"),
+                    Sub_Parameters = row.Field<string>("Sub_Parameters"),
+                    Ratingid = row.Field<string>("Ratingid"),
+                    Fatal = row.Field<string>("Fatal"),
                     SectionName = row.Field<string>("SectionName"),
                     SectionId = row.Field<string>("SectionId"),
 
@@ -642,6 +652,7 @@ namespace QMS.Controllers
 
                     Active = row.Field<string>("Active")
                 }).ToList();
+
 
                 var agentgried = dataTable2.AsEnumerable().Select(row => new AgentListModel
                 {
@@ -691,14 +702,13 @@ namespace QMS.Controllers
                     var Predictive_Analysis = DynamicFeild.Rows[0]["Predictive_Analysis"].ToString().Split(',').Select(s => s.Trim()).ToList();
                     var ZT_Classification = DynamicFeild.Rows[0]["ZT_Classification"].ToString().Split(',').Select(s => s.Trim()).ToList();
                     var Rating = DynamicFeild.Rows[0]["Rating"].ToString().Split(',').Select(s => s.Trim()).ToList();
-                    var Routw_cause = await dl_FormBuilder.GetRoot_Cause_AnalysisAsync(id.ProcessID, id.SUBProcessID);
+                    var Routw_cause = await dl_FormBuilder.GetRoot_Cause_AnalysisAsyncReplica(id.ProcessID, id.SUBProcessID);
                     var Routw_causeList = Routw_cause.AsEnumerable().Select(row => new SelectListItem
                     {
                         Value = row["ID"].ToString(),
                         Text = $"{row["Metric_RCA"]}"
                     }).ToList();
-                    filteredRoutwCauseList = Routw_causeList.Where(item => Root_Cause_Analysis.Contains(item.Value)).ToList();
-
+                    filteredRoutwCauseList = Routw_causeList;
                     var getPredictive = await dl_FormBuilder.GetgetPredictive_Analysis();
                     var getPredictiveList = getPredictive.AsEnumerable().Select(row => new SelectListItem
                     {

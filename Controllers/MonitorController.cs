@@ -348,7 +348,7 @@ namespace QMS.Controllers
             }
             else
             {
-                string reclist = await dl_monitor.GetRecListByAPi(request.FromDate, request.ToDate, request.AgentId);
+                string reclist = await dl_monitor.GetRecListByAPi(request.FromDate, request.ToDate, request.AgentId , request.program);
 
 
                 return Json(new { success = true, message = "sucesss.", reclist = reclist });

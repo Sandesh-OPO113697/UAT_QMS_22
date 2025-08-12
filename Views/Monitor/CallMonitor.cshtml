@@ -2250,7 +2250,8 @@
 
 
         function onAgentIDChange() {
-
+                var ddl = document.getElementById("ProgramID");
+    var program = ddl.options[ddl.selectedIndex].text;
              var fromDate = $("#FromDate").val();
                 var toDate = $("#Todate").val();
                 var agentId = $("#AgentID").val();
@@ -2298,7 +2299,7 @@
 
            $.ajax({
                     type: "POST",
-                    data: JSON.stringify({ fromDate: fromDate, toDate: toDate, agentId: agentId }),
+                    data: JSON.stringify({ fromDate: fromDate, toDate: toDate, agentId: agentId  , program:program}),
                     url: "/Monitor/GetRecListBydate",
                     contentType: "application/json; charset=utf-8",
                     dataType: "json",

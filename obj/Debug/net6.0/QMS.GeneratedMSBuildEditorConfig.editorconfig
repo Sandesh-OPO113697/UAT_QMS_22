@@ -208,6 +208,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9uaXRvclxEYXNoQm9hcmQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/Projects/QMS_UAT/Views/Monitor/LastTransaction.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9uaXRvclxMYXN0VHJhbnNhY3Rpb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/Projects/QMS_UAT/Views/Monitor/Testdetails.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW9uaXRvclxUZXN0ZGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -278,6 +282,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/Projects/QMS_UAT/Views/OutlierManagement/TransformationAuditsIdentification.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3V0bGllck1hbmFnZW1lbnRcVHJhbnNmb3JtYXRpb25BdWRpdHNJZGVudGlmaWNhdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Projects/QMS_UAT/Views/QAManager/Acknowledge_Coaching_Plan.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUUFNYW5hZ2VyXEFja25vd2xlZGdlX0NvYWNoaW5nX1BsYW4uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/Projects/QMS_UAT/Views/QAManager/AgentSurveyView.cshtml]
