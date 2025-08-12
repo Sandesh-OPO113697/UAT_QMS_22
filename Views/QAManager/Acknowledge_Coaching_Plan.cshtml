@@ -1,0 +1,90 @@
+﻿@model DisputeFeedbackViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    var now = DateTime.Now;
+}
+
+
+<div class="card" style="border:1px solid #ddd; border-radius:6px; margin-bottom:20px; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+    <!-- Static Header -->
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 15px; background-color:#080a05; border-bottom:1px solid #ddd;">
+        <strong style="font-size:16px;">Coaching</strong>
+        <div>
+            <span style="background-color: #d4edda; color: #155724; padding: 5px 10px; border-radius: 5px; margin-right:5px;">On-Going</span>
+            <span style="background-color: #fff3cd; color: #856404; padding: 5px 10px; border-radius: 5px; margin-right:5px;">Extended</span>
+            <span style="background-color: #f8d7da; color: #721c24; padding: 5px 10px; border-radius: 5px;">PIP</span>
+        </div>
+    </div>
+
+    <!-- Always Visible Grid -->
+    <div style="padding:15px;">
+        <div style="overflow-x:auto; width:100%;">
+            <table style="min-width:1200px; border-collapse:collapse; width:100%; border:1px solid #ccc;">
+                <thead>
+                    <tr style="background:#080a05;">
+                        <th style="border:1px solid #ccc; padding:8px;">Agent Name</th>
+                        <th style="border:1px solid #ccc; padding:8px;">Process</th>
+                        <th style="border:1px solid #ccc; padding:8px;">SubProcess</th>
+                        <th style="display:none">1st Review</th>
+                        <th style="display:none">Comment 1</th>
+                        <th style="display:none">2nd Review</th>
+                        <th style="display:none">Comment 2</th>
+                        <th style="display:none">3rd Review</th>
+                        <th style="display:none">Comment 3</th>
+                        <th style="display:none">4th Review</th>
+                        <th style="display:none">Comment 4</th>
+                        <th style="display:none">5th Review</th>
+                        <th style="display:none">Comment 5</th>
+                        <th style="display:none">6th Review</th>
+                        <th style="display:none">Comment 6</th>
+                        <th style="border:1px solid #ccc; padding:8px;">Initieated on</th>
+                        <th style="border:1px solid #ccc; padding:8px;">Initiated by</th>
+                        <th style="border:1px solid #ccc; padding:8px;">Coaching Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.ReviewDataModel != null && Model.ReviewDataModel.Any())
+                    {
+                        @foreach (var item in Model.ReviewDataModel)
+                        {
+                            string bgColor = "";
+                            if (item.CoachingStatus == "PIP") bgColor = "background-color:#f8d7da;";
+                            else if (item.CoachingStatus == "Closed" || item.CoachingStatus == "NotExtended") bgColor = "background-color:#d4edda;";
+                            else if (item.CoachingStatus == "Extended") bgColor = "background-color:#fff3cd;";
+
+                            <tr style="@bgColor color:black;">
+                                <td style="border:1px solid #ccc; padding:8px;">@item.AgentID</td>
+                                <td style="border:1px solid #ccc; padding:8px;">@item.ProcessName</td>
+                                <td style="border:1px solid #ccc; padding:8px;">@item.SubProcess</td>
+                                <td style="display:none">@item.FirstReview</td>
+                                <td style="display:none">@item.Comment1</td>
+                                <td style="display:none">@item.SecondReview</td>
+                                <td style="display:none">@item.Comment2</td>
+                                <td style="display:none">@item.ThirdReview</td>
+                                <td style="display:none">@item.Comment3</td>
+                                <td style="display:none">@item.FourthReview</td>
+                                <td style="display:none">@item.Comment4</td>
+                                <td style="display:none">@item.FifthReview</td>
+                                <td style="display:none">@item.Comment5</td>
+                                <td style="display:none">@item.SixReview</td>
+                                <td style="display:none">@item.Comment6</td>
+                                <td style="border:1px solid #ccc; padding:8px;">@item.Initieated</td>
+                                <td style="border:1px solid #ccc; padding:8px;">@item.Initieated</td>
+                                <td style="border:1px solid #ccc; padding:8px;">
+                                    <a href="/QAManager/SubmiteCoaching?AgentID=@item.AgentID"
+                                       style="color:black; background-color: rgba(86, 86, 166, .25); padding:5px 10px; border-radius:4px; text-decoration:none;">
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

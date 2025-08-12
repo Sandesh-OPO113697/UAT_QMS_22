@@ -1,0 +1,122 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="row" id="LastReansaction" style="align-items: stretch;margin-bottom: 63px;">
+   
+    <div  style="height: 100%;">
+        <div class="card shadow flex-grow-1 overflow-auto" style="max-height: 100%;">
+            <div class="container-fluid">
+                <div class="row justify-content-center">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th class="w-40">ID</th>
+                                <th class="w-40">Transaction ID</th>
+                                <th class="w-40">CQ_Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lastRecTableBody">
+                            @if (ViewBag.LastTransaction != null)
+                            {
+                                foreach (System.Data.DataRow row in ViewBag.LastTransaction.Rows)
+                                {
+                                    <tr>
+                                        <td>
+                                            <button class="btn btn-primary" onclick="handleClick('@row["TransactionID"]')">
+                                                @row["ID"]
+                                            </button>
+                                        </td>
+                                        <td>@row["TransactionID"]</td>
+                                        <td>@row["CQ_Score"]</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center">No data available</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+               
+
+            </div>
+        </div>
+    </div>
+</div>
+<div id="transactionModal"
+     style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); z-index: 1050; overflow-y: auto;">
+
+    <div style="max-width: 90%; margin: 5% auto; background: black; border-radius: 8px; padding: 20px; position: relative;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h5 style="margin: 0;">Transaction Details</h5>
+            <button onclick="hideTransactionModal()" style="background: white; border: none; font-size: 20px; cursor: pointer;">&times;</button>
+        </div>
+        <hr />
+        <div id="transactionContent"></div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+<script>
+     function hideTransactionModal() {
+        $('#transactionModal').fadeOut(); // or use .hide()
+    }
+           function handleClick(transactionId) {
+        $.ajax({
+            url: '/Monitor/TransactionDetails',
+            method: 'GET',
+            data: { transactionId: transactionId },
+            dataType: 'json',
+            success: function (response) {
+                if (response.success) {
+                    const data = response.data;
+                    let html = '';
+
+                    html += '<div class="section"><h5 style="color:white">Section Audit</h5>' + renderTable(data.sectionAudit) + '</div>';
+                    html += '<div class="section"><h5 style="color:white" >Root Cause Analysis</h5>' + renderTable(data.rootCauseAnalysis) + '</div>';
+                    html += '<div class="section"><h5 style="color:white" >Predictive Analysis</h5>' + renderTable(data.predictiveAnalysis) + '</div>';
+                    html += '<div class="section"><h5 style="color:white" >Call Audit Details</h5>' + renderTable(data.callAuditDetails) + '</div>';
+
+                    $('#transactionContent').html(html);
+
+                    // Show the Bootstrap modal
+                     $('#transactionModal').fadeIn();
+                } else {
+                    alert('Failed to load: ' + response.message);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Request failed:', error);
+            }
+        });
+    }
+        function renderTable(dataArray) {
+        if (!dataArray || dataArray.length === 0) {
+            return '<p>No data available.</p>';
+        }
+
+        let html = '<div class="table-responsive"><table class="table table-bordered table-sm"><thead><tr>';
+        for (const key in dataArray[0]) {
+            html += `<th>${key}</th>`;
+        }
+        html += '</tr></thead><tbody>';
+
+        dataArray.forEach(row => {
+            html += '<tr>';
+            for (const key in row) {
+                html += `<td>${row[key]}</td>`;
+            }
+            html += '</tr>';
+        });
+
+        html += '</tbody></table></div>';
+        return html;
+    }
+
+</script>
+
