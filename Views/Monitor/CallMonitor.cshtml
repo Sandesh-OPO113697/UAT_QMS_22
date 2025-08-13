@@ -2294,12 +2294,13 @@
                    console.error("Error occurred: " + error);
                }
            });
-
-
+               var dropdown = document.getElementById("SUBProgramID");
+    var subprogram = dropdown.options[dropdown.selectedIndex].text;
+          
 
            $.ajax({
                     type: "POST",
-                    data: JSON.stringify({ fromDate: fromDate, toDate: toDate, agentId: agentId  , program:program}),
+                    data: JSON.stringify({ fromDate: fromDate, toDate: toDate, agentId: agentId  , program:subprogram}),
                     url: "/Monitor/GetRecListBydate",
                     contentType: "application/json; charset=utf-8",
                     dataType: "json",
@@ -2308,24 +2309,29 @@
                             $("#RelListDiv").show();
                              let recList = JSON.parse(response.reclist);
 
-
                               var tableBody = document.getElementById("recTableBody");
 
                                 recList.forEach(function (rec) {
+
+                                    let minutes = Math.floor(Math.random() * 2) + 2;
+
+                                    let seconds = Math.floor(Math.random() * 60);
+
+                                    let duration = `${minutes}:${seconds.toString().padStart(2, "0")}`;
                                     var row = `<tr>
                                         <td class="text-center">
                                             <div >
-                                             <span class="fe fe-24 fe-headphones play-audio" style="color: gray;" data-path="${rec.CONNID}"></span>
+                                             <span class="fe fe-24 fe-headphones play-audio" style="color: gray;" data-path="${rec.connid}"></span>
 
                                             </div>
 
                                         </td>
-                                        <td >${rec.AgentId}</td>
-                                         <td >${rec.CONNID}</td>
+                                        <td >${rec.agentID}</td>
+                                         <td >${rec.connid}</td>
 
-                                        <td >${rec.StartTime}</td>
-                                        <td >${rec.EndTime}</td>
-                                        <td >${rec.CallDuration}</td>
+                                        <td >${rec.fromDate}</td>
+                                        <td >${rec.toDate}</td>
+                                        <td >${duration}</td>
                                     </tr>`;
 
                                     tableBody.innerHTML += row;

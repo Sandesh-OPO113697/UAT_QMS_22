@@ -6,6 +6,7 @@ using Org.BouncyCastle.Bcpg.Sig;
 using QMS.DataBaseService;
 using QMS.Models;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Threading.Tasks;
 using System.Transactions;
@@ -235,7 +236,7 @@ namespace QMS.Controllers
         {
             try
             {
-              
+
                 DataTable dt = await dl_qa.GetQADashboard(model);
                 DataTable dt2 = await dl_qa.GetQAManotorDashboard(model);
                 DataTable dt3 = await dl_qa.GetTrasactionDashboard(model);
@@ -255,12 +256,12 @@ namespace QMS.Controllers
                                               .ToDictionary(col => col.ColumnName, col => row[col]))
                                           .ToList();
 
-    
+
                 List<DisputeCallfeedbackModel> disputeList = await dl_qa.DisputeAgentFeedback();
 
                 IEnumerable<DisputeCallfeedbackModel> baseList;
 
-           
+
                 if (model.Program == "ALL")
                 {
                     baseList = disputeList;
@@ -277,7 +278,7 @@ namespace QMS.Controllers
                 DateTime today = DateTime.Today;
                 List<Dictionary<string, object>> baseListTransaction = new();
 
-     
+
                 switch (model.Filter?.ToLower())
                 {
                     case "day":
@@ -348,6 +349,23 @@ namespace QMS.Controllers
 
                 return StatusCode(500, "An error occurred while processing the request.");
             }
+        }
+        public async Task<IActionResult> Acknowledge_Coaching_Plan()
+        {
+            List<ReviewDataModel> coutingList = await dl_qa.GetCaoutingList();
+            var viewModel = new DisputeFeedbackViewModel
+            {
+                DisputeList = null,
+                ZTcaseList = null,
+                ReviewDataModel = coutingList,
+                assmentonl = null,
+                AgentToQASurvey = null,
+
+                updateList = null
+            };
+
+            return View(viewModel);
+
         }
 
         public async Task<IActionResult> Dashboard()
@@ -500,11 +518,11 @@ namespace QMS.Controllers
                     model.Add(rowVM);
                 }
             }
-            catch(Exception ex )
+            catch (Exception ex)
             {
 
             }
-           
+
 
             return model;
         }
@@ -584,11 +602,11 @@ namespace QMS.Controllers
         {
             try
             {
-                
+
                 DataTable dt1 = await dl_Agent.getPrrocessAndSubProcess(id.ID.ToString());
                 string processID = dt1.Rows[0]["ProgramID"].ToString();
                 string SUBprocessID = dt1.Rows[0]["SubProgramID"].ToString();
-               
+
                 var dataTable = await dl_qa.GetMonitporedSectionGriedAsync(Convert.ToInt32(processID), Convert.ToInt32(SUBprocessID), id.ID.ToString());
                 var sectionList = new List<MonitoredSectionGridModel>();
 

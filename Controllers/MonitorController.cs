@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Newtonsoft.Json.Linq;
 using Org.BouncyCastle.Asn1.X509;
 using QMS.DataBaseService;
 using QMS.Models;
@@ -309,8 +310,9 @@ namespace QMS.Controllers
             try
             {
                 string base64Audio = await dl_monitor.GetRecordingByConnID(id.ID.ToString());
-                
 
+                JObject jsonObj = JObject.Parse(base64Audio);
+                 base64Audio = (string)jsonObj["base64Audio"];
                 return Json(new { success = true, audioData = base64Audio });
             }
             catch (FileNotFoundException)
@@ -380,6 +382,7 @@ namespace QMS.Controllers
             return Json(new { success = true, samplesize = sampleSize });
 
         }
+        
 
         public async Task<IActionResult> CallMonitor(int SubFeatureid, string RoleName, int Featureid)
         {
@@ -398,7 +401,6 @@ namespace QMS.Controllers
             ViewBag.Process = processList;
             return View();
         }
-
         public async Task<ActionResult> DashBoard()
         {
             DataTable dt = await _admin.GetProcessListAsync();
@@ -412,6 +414,25 @@ namespace QMS.Controllers
 
 
             return View(dt);
+        }
+        public async Task<ActionResult> FeedBack_Status()
+        {
+            DataTable dt = await _admin.GetProcessListAsync();
+
+            var processList = dt.AsEnumerable().Select(row => new SelectListItem
+            {
+                Value = row["ID"].ToString(),
+                Text = $"{row["ProcessName"]}",
+            }).ToList();
+            ViewBag.Process = processList;
+            return View(dt);
+        }
+        public async Task<ActionResult> LastTransaction()
+        {
+            DataTable LastTransaction = await _admin.GetLastTransactionListAsync();
+            ViewBag.LastTransaction = LastTransaction;
+
+            return View();
         }
     }
 }

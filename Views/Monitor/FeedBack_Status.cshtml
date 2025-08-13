@@ -1,0 +1,216 @@
+﻿@using System.Data
+@model System.Data.DataTable
+
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using Microsoft.AspNetCore.Http
+
+<div class="col-md-12 my-4" id="AuditDiv">
+    <div class="card shadow">
+        <div class="card-body">
+            <h5 class="card-title">  </h5>
+            <div class="row">
+
+                <div class="form-group col-md-6">
+                    <label for="ProgramID">Select Program</label>
+                    @Html.DropDownList("ProgramID", (List<SelectListItem>)ViewBag.Process, "Select Program", new { @class = "custom-select", id = "ProgramID", onchange = "onProgramChange()" })
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="SUBProgramID">Sub Program Name</label>
+                    <select name="SUBProgramID" id="SUBProgramID" class="custom-select" onchange="onSubProgramChange()">
+                    </select>
+                </div>
+
+
+                <div class="form-group col-md-4">
+                    <label for="ViewType">Data View</label>
+                    <select name="ViewType" id="ViewType" class="custom-select" style="background-color: #33363b; color: white">
+                        <option value="">--Select Data View--</option>
+                        <option value="day">Day</option>
+                        <option value="month">Month</option>
+                        <option value="week">Week</option>
+                    </select>
+                </div>
+
+                <!-- Calendar Inputs -->
+                <div class="form-group col-md-4" id="dayPicker" style="display:none;">
+                    <label for="dayInput">Select Day</label>
+                    <input type="date" id="dayInput" class="form-control" />
+                </div>
+
+                <div class="form-group col-md-4" id="monthPicker" style="display:none;">
+                    <label for="monthInput">Select Month</label>
+                    <input type="month" id="monthInput" class="form-control" />
+                </div>
+
+                <div class="form-group col-md-4" id="weekPicker" style="display:none;">
+                    <label for="weekInput">Select Week</label>
+                    <input type="week" id="weekInput" class="form-control" />
+                </div>
+
+                <div class="col-md-2">
+                    <div class="form-group mb-3">
+                        <button id="SaveForm" class="btn btn-primary mt-4" onclick="GetFeedback(event)">Search</button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="accordion1112" class="col-12 my-4">
+    <div class="card shadow">
+        <div class="card-header" id="heading1112">
+            <a role="button" href="#collapse2112" data-toggle="collapse" data-target="#collapse2112" aria-expanded="false" aria-controls="collapse2112">
+                <strong>Feedback View</strong>
+            </a>
+        </div>
+        <div id="collapse2112" class="collapse" aria-labelledby="heading1112" data-parent="#accordion1112">
+            <div class="row" id="Feedback">
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    function GetFeedback(event) {
+                 var Program = $("#ProgramID").val();
+               var SubProgram = $("#SUBProgramID").val();
+               var filter = $("#ViewType").val();
+
+               console.log("Program: " + Program);
+               console.log("SubProgram: " + SubProgram);
+               console.log("Filter: " + filter);
+
+               $.ajax({
+                       url: "/Admin/GetFeedback",
+                   type: "POST",
+                   contentType: "application/json",
+                   data: JSON.stringify({ Program: Program, SubProgram: SubProgram, filter: filter }),
+                   success: function (response) {
+                       console.log("Dashboard Data Loaded", response);
+
+                       if (!Array.isArray(response) || response.length === 0) {
+                               $("#Feedback").html("<div class='text-danger'>No data found.</div>");
+                           return;
+                       }
+
+                       // Build table
+                      var html = `
+           <div class="col-12">
+               <div class="table-responsive">
+                   <table class="table table-bordered">
+                       <thead>
+                           <tr>
+                             <th>Process</th>
+                               <th>Sub Process</th>
+                               <th>Target</th>
+                               <th>Actual</th>
+                               <th>Pending</th>
+                               <th>Performance</th>
+                           </tr>
+                       </thead>
+                           <tbody>
+         `;
+                           response.forEach(function (item) {
+                           var target = parseInt(item.Target);
+                           var actual = parseInt(item.Actual);
+                           var pending = parseInt(item.Pending);
+                           var percentage = (target > 0) ? (actual / target) * 100 : 0;
+                           var statusCircle = '';
+
+                           // Conditional formatting based on percentage
+                           if (percentage > 100) {
+                               statusCircle = "<span style='color:green;'>&#9679;</span>"; // Green
+                           } else if (percentage >= 90 && percentage <= 100) {
+                               statusCircle = "<span style='color:orange;'>&#9679;</span>"; // Amber
+                           } else {
+                               statusCircle = "<span style='color:red;'>&#9679;</span>"; // Red
+                           }
+
+                           html += `
+                               <tr>
+                                 <td>${item.Process}</td>
+                                   <td>${item.SubProcessName}</td>
+                                   <td>${target}</td>
+                                   <td>${actual}</td>
+                                   <td>${pending}</td>
+                                   <td>${percentage.toFixed(2)}%</td>
+
+                               </tr>
+                           `;
+                       });
+
+                           html += `
+                           </tbody>
+                       </table>
+                   </div>
+               </div>
+           `;
+
+                       // Render the table
+                           $("#Feedback").html(html);
+                   },
+                   error: function (xhr, status, error) {
+                       console.error("Error loading monitoring data:", error);
+                           $("#Feedback").html("<div class='text-danger'>Error loading chart data.</div>");
+                   }
+               });
+          }
+
+
+          function onProgramChange() {
+               var programId = document.getElementById("ProgramID").value;
+
+
+               if (programId == "") {
+                   alert("Please Select Program first");
+                   return;
+               }
+               $.ajax({
+                   type: "POST",
+                   data: JSON.stringify({ id: programId }),
+
+                   url: "/Admin/GetSUBProcessList",
+                   contentType: "application/json; charset=utf-8",
+                   dataType: "json",
+                   success: function (response) {
+
+                       var dropdown = $('#SUBProgramID');
+                       dropdown.empty();
+                       dropdown.append('<option value="">Select Sub Process</option>');
+                       response.proces.forEach(function (item) {
+                           dropdown.append('<option value="' + item.value + '">' + item.text.split(',')[0] + '</option>');
+                       });
+                   },
+                   error: function (xhr, status, error) {
+                       console.error("Error occurred: " + error);
+                   }
+               });
+
+           }
+
+
+         document.getElementById('ViewType').addEventListener('change', function () {
+        // Hide all pickers first
+        document.getElementById('dayPicker').style.display = 'none';
+        document.getElementById('monthPicker').style.display = 'none';
+        document.getElementById('weekPicker').style.display = 'none';
+
+        // Show the selected picker
+        const value = this.value;
+        if (value === 'day') {
+            document.getElementById('dayPicker').style.display = 'block';
+        } else if (value === 'month') {
+            document.getElementById('monthPicker').style.display = 'block';
+        } else if (value === 'week') {
+            document.getElementById('weekPicker').style.display = 'block';
+        }
+    });
+</script>

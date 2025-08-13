@@ -650,8 +650,8 @@ namespace QMS.DataBaseService
                     var requestBody = new
                     {
                         agentID = AgentID,
-                        fromDate = formattedFromDate,
-                        todate = formattedToDate,
+                        fromDate = fromdate,
+                        todate = todate,
                         process=program,
                         disposition="",
                         phoneNumber="",
@@ -1223,10 +1223,7 @@ namespace QMS.DataBaseService
 
                         string jsonContent = JsonConvert.SerializeObject(requestBody);
                         var content = new StringContent(jsonContent, Encoding.UTF8, "application/json");
-
-                        // Make POST request
                         HttpResponseMessage response = await client.PostAsync(RecAPiConnID, content);
-
                         if (response.IsSuccessStatusCode)
                         {
                             responseBody = await response.Content.ReadAsStringAsync();

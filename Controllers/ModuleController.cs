@@ -225,6 +225,7 @@ namespace QMS.Controllers
                             return RedirectToAction("ManageModule");
                         case "32":
                             return RedirectToAction("ManageModule");
+
                         default:
                             return View();
                     }
@@ -320,7 +321,11 @@ namespace QMS.Controllers
                             return RedirectToAction("ZtTriggerSignOff", "QAManager");
                         case "Monitor Form":
                             return RedirectToAction("CallMonitor", "Monitor");
-                        
+                        case "Calibration":
+                            return RedirectToAction("ActionOnCalibration", "Calibration");
+                        case "Acknowledge Coaching Plan":
+                            return RedirectToAction("Acknowledge_Coaching_Plan", "QAManager");
+
                         default:
                             return View();
                     }
@@ -337,6 +342,10 @@ namespace QMS.Controllers
                             return RedirectToAction("Dashboard", "UpdateManagement");
                         case "Assessments":
                             return RedirectToAction("Assesmanetdashboard", "Monitor");
+                        case "Calibration":
+                            return RedirectToAction("ActionOnCalibration", "Calibration");
+                        case "Acknowledge Coaching Plan":
+                            return RedirectToAction("Acknowledge_Coaching_Plan", "QAManager");
 
                         default:
                             return View();
@@ -352,6 +361,10 @@ namespace QMS.Controllers
                             return RedirectToAction("CallMonitor", "Monitor");
                         case "Update Management":
                             return RedirectToAction("Dashboard", "UpdateManagement");
+                        case "Calibration":
+                            return RedirectToAction("ActionOnCalibration", "Calibration");
+                        case "Acknowledge Coaching Plan":
+                            return RedirectToAction("Acknowledge_Coaching_Plan", "QAManager");
 
                         default:
                             return View();
@@ -369,9 +382,13 @@ namespace QMS.Controllers
                         case "View Audit Form":
                             return RedirectToAction("CallMonitor", "Monitor");
                         case "Feedback Status":
-                            return RedirectToAction("Dashboard", "Feedback");
+                            return RedirectToAction("FeedBack_Status", "Monitor");
                         case "View last 10 audited transactions":
-                            return RedirectToAction("Transaction", "Feedback");
+                            return RedirectToAction("LastTransaction", "Monitor");
+                        case "Calibration":
+                            return RedirectToAction("ActionOnCalibration", "Calibration");
+                        case "Acknowledge Coaching Plan":
+                            return RedirectToAction("Acknowledge_Coaching_Plan", "QAManager");
 
                         default:
                             return View();

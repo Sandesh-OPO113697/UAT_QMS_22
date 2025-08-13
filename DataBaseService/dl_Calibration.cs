@@ -68,9 +68,13 @@ namespace QMS.DataBaseService
 
                 var requestBody = new
                 {
-                    agentID = AgentID,
-                    fromDate = formattedFromDate,
-                    todate = formattedToDate
+                    agentID = "",
+                    fromDate = fromdate,
+                    todate = todate,
+                    process = AgentID,
+                    disposition = "",
+                    phoneNumber = "",
+                    connID = ""
                 };
 
                 string jsonPayload = JsonConvert.SerializeObject(requestBody);

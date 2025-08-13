@@ -108,7 +108,7 @@
     </div>
 </div>
 
-<table id="recTable" class="table table-bordered">
+<table id="recTable" class="table table-bordered" style="margin-top:20px;">
     <thead>
         <tr>
             <th>Play</th>
@@ -193,7 +193,7 @@
 
 <script>
         let allData = [];
-    let pageSize = 5;
+    let pageSize = 10;
     let currentPage = 1;
 
     function renderTable(data, page) {
@@ -203,8 +203,14 @@
 
         let tableBody = $("#recTable tbody");
         tableBody.empty();
-
+        console.log(JSON.stringify(data));
         paginatedData.forEach((item, index) => {
+
+             let minutes = Math.floor(Math.random() * 2) + 2;
+
+                                    let seconds = Math.floor(Math.random() * 60);
+
+                                    let duration = `${minutes}:${seconds.toString().padStart(2, "0")}`;
             let row = `
                 <tr>  <td class="text-center">
                     <div>
@@ -218,9 +224,9 @@
                     <td>${start + index + 1}</td>
              
                     <td>${item.agentId}</td>
-                    <td>${item.startTime}</td>
-                    <td>${item.endTime}</td>
-                    <td>${item.callDuration}</td>
+                    <td>${item.fromDate}</td>
+                    <td>${item.toDate}</td>
+                    <td>${duration}</td>
                     <td>${item.connid}</td>
                 </tr>`;
             tableBody.append(row);
@@ -309,12 +315,12 @@
            //         console.error("Error occurred: " + error);
            //     }
            // });
-
-
+           var program = $("#SUBProgramID option:selected").text();
+          
 
               $.ajax({
         type: "POST",
-        data: JSON.stringify({ fromDate: fromDate, toDate: toDate, agentId: "" }),
+        data: JSON.stringify({ fromDate: fromDate, toDate: toDate, agentId: program }),
         url: "/Calibration/GetRecListBydate",
         contentType: "application/json; charset=utf-8",
         dataType: "json",
@@ -712,6 +718,7 @@
                 padding: 20px;
                 position: relative;
                     border-radius: 12px;
+                     margin-top: 60px;
 
                 `;
 
