@@ -223,6 +223,8 @@ namespace QMS.Controllers
             string ZTClassification = dt.Rows[0]["ZTClassification"].ToString();
             string Ops_Manager_Comments = dt.Rows[0]["Ops_Manager_Comments"].ToString();
             string Panel_Comments = dt.Rows[0]["Panel_Comments"].ToString();
+
+            string qaComment = dt.Rows[0]["qaComment"].ToString();
             ViewBag.ProgramID = ProgramID;
             ViewBag.SubProgramID = SubProgramID;
             ViewBag.AgentName = AgentName;
@@ -236,6 +238,7 @@ namespace QMS.Controllers
             ViewBag.QA_Manager_Comments = QA_Manager_Comments;
             ViewBag.Ops_Manager_Comments = Ops_Manager_Comments;
             ViewBag.Panel_Comments = Panel_Comments;
+            ViewBag.qaComment = qaComment;
 
             return View();
         }

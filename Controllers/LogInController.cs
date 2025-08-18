@@ -166,12 +166,17 @@ namespace QMS.Controllers
                     if (UserInfo.UserType == "Admin")
                     {
                         HttpContext.Session.SetString("UserType", "Admin");
-                        return RedirectToAction("DashBoard", "Admin");
+                        return RedirectToAction("DashBoard", "QAManager");
                     }
                     else if (UserInfo.UserType == "SiteAdmin")
                     {
                         HttpContext.Session.SetString("UserType", "SiteAdmin");
-                        return RedirectToAction("DashBoard", "Admin");
+                        return RedirectToAction("DashBoard", "QAManager");
+                    }
+                    else if (UserInfo.UserType == "Account Level Admin")
+                    {
+                        HttpContext.Session.SetString("UserType", "SiteAdmin");
+                        return RedirectToAction("DashBoard", "QAManager");
                     }
                     else if (UserInfo.UserType == "Leadership")
                     {
@@ -191,11 +196,11 @@ namespace QMS.Controllers
 
                     else if (UserInfo.UserType == "Monitor")
                     {
-                        HttpContext.Session.SetString("UserType", "QA Manage");
+                        HttpContext.Session.SetString("UserType", "Monitor");
                         return RedirectToAction("Dashboard", "Monitor");
                     }
 
-                    else if (UserInfo.UserType == "Operation Manager")
+                    else if (UserInfo.UserType == "Account Head")
                     {
                         HttpContext.Session.SetString("UserType", "AccountUser");
                         return RedirectToAction("Dashboard", "Operation");

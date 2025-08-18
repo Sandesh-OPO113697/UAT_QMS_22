@@ -1421,6 +1421,7 @@
                         timer: 4000,
                         timerProgressBar: true
                     });
+                     return;
                 }
 
 
@@ -2733,6 +2734,7 @@
                 } else if (type === "RootCause") {
                     // Static headers for RootCause
                     tableHead.html(`
+                        <th>Metric RCA</th>
                         <th>Controllable</th>
                         <th>RCA 1</th>
                         <th>RCA 2</th>
@@ -2740,9 +2742,15 @@
                         <th>Value</th>
                     `);
 
+                    console.log(JSON.stringify(data));
+
                     data.forEach((item, index) => {
                         let row = `
                             <tr>
+                              <td>
+                                    <label data-value="${item.value}">${item.text}</label>
+
+                                </td>
                                 <td>
                                     <select class="qa-rating form-control" data-index="${index}">
                                         <option value="">Select Controllable</option>

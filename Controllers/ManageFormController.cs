@@ -15,18 +15,15 @@ namespace QMS.Controllers
         private readonly Dl_formBuilder dl_FormBuilder;
         public ManageFormController(Dl_formBuilder adl, Dl_Admin adam)
         {
-
             _admin = adam;
             dl_FormBuilder = adl;
         }
-
 
         [HttpPost]
         public async Task<IActionResult> BulkInsertcagetoryList(IFormFile file, string processID, string SubProcesID)
         {
             if (file == null || file.Length == 0)
-            {
-              
+            {   
             }
             else
             {
@@ -69,9 +66,6 @@ namespace QMS.Controllers
             var location = locations.FirstOrDefault(l => l.Value == model.Id.ToString())?.Text;
 
             List<SelectListItem> processList = new List<SelectListItem>();
-
-            
-
             try
             {
                 if (UserInfo.UserType == "Admin")

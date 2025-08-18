@@ -124,23 +124,32 @@
                 <td colspan="3"></td>
                 @foreach (var participantKey in Model.FirstOrDefault()?.ParticipantData.Keys)
                 {
-                    var totalScore = Model.Sum(r =>
-                    r.ParticipantData.ContainsKey(participantKey)
-                    ? Convert.ToDouble(r.ParticipantData[participantKey].Weightage)
-                    : 0);
-
-                    <td></td>
-                    <td>CQ Score</td>
-                    <td><strong>@totalScore</strong></td>
-                    <td></td>
-                    if (participantKey != "Master")
+                    try
                     {
-                        var falseCount = Model.Count(r =>
-                        r.ParticipantData.ContainsKey(participantKey) &&
-                        r.ParticipantData[participantKey].Variance?.ToLower() == "false");
+                        var totalScore = Model.Sum(r =>
+                        r.ParticipantData.ContainsKey(participantKey)
+                        ? Convert.ToDouble(r.ParticipantData[participantKey].Weightage)
+                        : 0);
 
-                        <td><strong>@falseCount</strong></td>
+                        <td></td>
+                        <td>CQ Score</td>
+                        <td><strong>@totalScore</strong></td>
+                        <td></td>
+                        if (participantKey != "Master")
+                        {
+                            var falseCount = Model.Count(r =>
+                            r.ParticipantData.ContainsKey(participantKey) &&
+                            r.ParticipantData[participantKey].Variance?.ToLower() == "false");
+
+                            <td><strong>@falseCount</strong></td>
+                        }
                     }
+                    catch (Exception ex)
+                    {
+                        
+                    }
+                   
+
                 }
             </tr>
             <tr>

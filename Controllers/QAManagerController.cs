@@ -198,17 +198,17 @@ namespace QMS.Controllers
             else if (comment2 == "")
             {
                 ViewBag.NumberOfReview = 2;
-                ViewBag.ReviewDate = ReviewDate1;
+                ViewBag.ReviewDate = ReviewDate2;
             }
             else if (comment3 == "")
             {
                 ViewBag.NumberOfReview = 3;
-                ViewBag.ReviewDate = ReviewDate1;
+                ViewBag.ReviewDate = ReviewDate3;
             }
             else if (comment4 == "")
             {
                 ViewBag.NumberOfReview = 4;
-                ViewBag.ReviewDate = ReviewDate1;
+                ViewBag.ReviewDate = ReviewDate4;
             }
             else if (comment5 == "" && ReviewDate5 != "")
             {
@@ -471,10 +471,18 @@ namespace QMS.Controllers
 
         public async Task<IActionResult> CallibrationDetails(string transactionId)
         {
+            try
+            {
+                DataTable dt = await dl_qa.CallibrationBypaticipates(transactionId);
+                var model = TransformDataTableToViewModel(dt);
+                return View(model);
+            }
+            catch(Exception ex)
+            {
+                return View();
+            }
 
-            DataTable dt = await dl_qa.CallibrationBypaticipates(transactionId);
-            var model = TransformDataTableToViewModel(dt);
-            return View(model);
+        
         }
         private List<CalibrationRowViewModel> TransformDataTableToViewModel(DataTable dt)
         {
@@ -686,6 +694,7 @@ namespace QMS.Controllers
             string ZTRaisedDate = dt.Rows[0]["ZTRaisedDate"].ToString();
             string TransactionDate = dt.Rows[0]["TransactionDate"].ToString();
             string ZTClassification = dt.Rows[0]["ZTClassification"].ToString();
+            string qaComment = dt.Rows[0]["qaComment"].ToString();
 
             ViewBag.ProgramID = ProgramID;
             ViewBag.SubProgramID = SubProgramID;
@@ -696,6 +705,7 @@ namespace QMS.Controllers
             ViewBag.ZTRaisedDate = ZTRaisedDate;
             ViewBag.TransactionDate = TransactionDate;
             ViewBag.ZTClassification = ZTClassification;
+            ViewBag.qaComment = qaComment;
 
 
             return View();

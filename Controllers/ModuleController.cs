@@ -253,6 +253,8 @@ namespace QMS.Controllers
 
                         case "39":
                             return RedirectToAction("ManageModule");
+                        case "35":
+                            return RedirectToAction("Survey", "QAManager");
 
                         default:
                             return View();
