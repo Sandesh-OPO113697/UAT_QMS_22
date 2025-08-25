@@ -91,6 +91,85 @@ namespace QMS.DataBaseService
             }
             return dt;
         }
+        public async Task<DataSet> GetRCA3value(string type, int Subprogram)
+        {
+            DataSet dt = new DataSet();
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(UserInfo.Dnycon))
+                {
+                    await conn.OpenAsync();
+                    using (SqlCommand cmd = new SqlCommand("getRCADrop3", conn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.CommandTimeout = 0;
+                        cmd.Parameters.AddWithValue("@Matrix", type);
+                        cmd.Parameters.AddWithValue("@SubProgramID", Subprogram);
+
+                        SqlDataAdapter adpt = new SqlDataAdapter(cmd);
+                        await Task.Run(() => adpt.Fill(dt));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+            }
+            return dt;
+        }
+        public async Task<DataSet> GetRCA2value(string type, int Subprogram)
+        {
+            DataSet dt = new DataSet();
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(UserInfo.Dnycon))
+                {
+                    await conn.OpenAsync();
+                    using (SqlCommand cmd = new SqlCommand("getRCADrop2", conn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.CommandTimeout = 0;
+                        cmd.Parameters.AddWithValue("@Matrix", type);
+                        cmd.Parameters.AddWithValue("@SubProgramID", Subprogram);
+
+                        SqlDataAdapter adpt = new SqlDataAdapter(cmd);
+                        await Task.Run(() => adpt.Fill(dt));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+            }
+            return dt;
+        }
+
+        public async Task<DataSet> GetRCA1value(string type , int Subprogram)
+        {
+            DataSet dt = new DataSet();
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(UserInfo.Dnycon))
+                {
+                    await conn.OpenAsync();
+                    using (SqlCommand cmd = new SqlCommand("getRCADrop", conn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.CommandTimeout = 0;
+                        cmd.Parameters.AddWithValue("@Matrix", type);
+                        cmd.Parameters.AddWithValue("@SubProgramID", Subprogram);
+
+                        SqlDataAdapter adpt = new SqlDataAdapter(cmd);
+                        await Task.Run(() => adpt.Fill(dt));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+            }
+            return dt;
+        }
 
         public async Task<DataTable> TestviewDetails(int TestID)
         {

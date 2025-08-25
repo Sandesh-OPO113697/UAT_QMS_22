@@ -2412,6 +2412,18 @@
       <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"zj6xtw955c"},{"Name":"integrity","Value":"sha256-kdN4JOlBn06SQrRBZUa1LpLXwiHOBt69Vy25wdxoETw="},{"Name":"label","Value":"_content/QMS/SampleFile/dispo.xls"}]]]></EndpointProperties>
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"20992"},{"Name":"Content-Type","Value":"application/vnd.ms-excel"},{"Name":"ETag","Value":"\u0022kdN4JOlBn06SQrRBZUa1LpLXwiHOBt69Vy25wdxoETw=\u0022"},{"Name":"Last-Modified","Value":"Tue, 29 Jul 2025 05:31:37 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/QMS/SampleFile/RCA.qnl95qfk4b.xls">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\SampleFile\RCA.xls'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"qnl95qfk4b"},{"Name":"integrity","Value":"sha256-5pKqlVAFw90wPbNzbFt/elIsY7VlQkD7Y5oci5cCR0o="},{"Name":"label","Value":"_content/QMS/SampleFile/RCA.xls"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"23040"},{"Name":"Content-Type","Value":"application/vnd.ms-excel"},{"Name":"ETag","Value":"\u00225pKqlVAFw90wPbNzbFt/elIsY7VlQkD7Y5oci5cCR0o=\u0022"},{"Name":"Last-Modified","Value":"Mon, 25 Aug 2025 08:29:31 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/QMS/SampleFile/RCA.xls">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\SampleFile\RCA.xls'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-5pKqlVAFw90wPbNzbFt/elIsY7VlQkD7Y5oci5cCR0o="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"23040"},{"Name":"Content-Type","Value":"application/vnd.ms-excel"},{"Name":"ETag","Value":"\u00225pKqlVAFw90wPbNzbFt/elIsY7VlQkD7Y5oci5cCR0o=\u0022"},{"Name":"Last-Modified","Value":"Mon, 25 Aug 2025 08:29:31 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/QMS/SampleFile/UploadCategory.5z03e0hi32.xls">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\SampleFile\UploadCategory.xls'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>

@@ -97,6 +97,10 @@
       "PackagePath": "staticwebassets\\SampleFile\\BulKUploadUser.xls"
     },
     {
+      "Id": "D:\\Projects\\QMS_UAT\\wwwroot\\SampleFile\\RCA.xls",
+      "PackagePath": "staticwebassets\\SampleFile\\RCA.xls"
+    },
+    {
       "Id": "D:\\Projects\\QMS_UAT\\wwwroot\\SampleFile\\UploadCategory.xls",
       "PackagePath": "staticwebassets\\SampleFile\\UploadCategory.xls"
     },

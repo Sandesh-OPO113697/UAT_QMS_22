@@ -384,6 +384,104 @@ namespace QMS.DataBaseService
             }
 
         }
+
+
+        public async Task<bool> BuilkRCAUpload(IFormFile file, string processID, string SubProcesID)
+        {
+            DataTable dt = await CheckMatrix(SubProcesID);
+            string extension = Path.GetExtension(file.FileName);
+
+            using (var stream = new MemoryStream())
+            {
+                await file.CopyToAsync(stream);
+                stream.Position = 0;
+
+                var validMatrixList = dt.AsEnumerable()
+                                        .Select(r => r.Field<string>("MATRIX")?.Trim())
+                                        .Where(x => !string.IsNullOrEmpty(x))
+                                        .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+              
+                var rowsToInsert = new List<(string Matrix, string RCA1, string RCA2, string RCA3)>();
+
+                if (extension == ".xlsx")
+                {
+                    using (var package = new ExcelPackage(stream))
+                    {
+                        ExcelWorksheet worksheet = package.Workbook.Worksheets[0];
+                        int rowCount = worksheet.Dimension.Rows;
+
+                        for (int row = 2; row <= rowCount; row++)
+                        {
+                            string Metrix = worksheet.Cells[row, 1].Value?.ToString()?.Trim();
+                            string RCA_1 = worksheet.Cells[row, 2].Value?.ToString()?.Trim()?.ToUpper();
+                            string RCA_2 = worksheet.Cells[row, 3].Value?.ToString()?.Trim()?.ToUpper();
+                            string RCA_3 = worksheet.Cells[row, 4].Value?.ToString()?.Trim()?.ToUpper();
+
+                          
+                            if (!validMatrixList.Contains(Metrix))
+                            {
+                                return false;
+                            }
+
+                            rowsToInsert.Add((Metrix, RCA_1, RCA_2, RCA_3));
+                        }
+                    }
+                }
+                else if (extension == ".xls")
+                {
+                    HSSFWorkbook hssfwb = new HSSFWorkbook(stream);
+                    ISheet sheet = hssfwb.GetSheetAt(0);
+                    int rowCount = sheet.PhysicalNumberOfRows;
+
+                    for (int row = 1; row < rowCount; row++)
+                    {
+                        IRow currentRow = sheet.GetRow(row);
+                        string Metrix = currentRow.GetCell(0)?.ToString()?.Trim();
+                        string RCA_1 = currentRow.GetCell(1)?.ToString()?.Trim()?.ToUpper();
+                        string RCA_2 = currentRow.GetCell(2)?.ToString()?.Trim()?.ToUpper();
+                        string RCA_3 = currentRow.GetCell(3)?.ToString()?.Trim()?.ToUpper();
+
+                        if (!validMatrixList.Contains(Metrix))
+                        {
+                            return false;
+                        }
+
+                        rowsToInsert.Add((Metrix, RCA_1, RCA_2, RCA_3));
+                    }
+                }
+                else
+                {
+                    return false; 
+                }
+
+         
+                using (SqlConnection conn = new SqlConnection(UserInfo.Dnycon))
+                {
+                    await conn.OpenAsync();
+
+                    foreach (var row in rowsToInsert)
+                    {
+                        using (SqlCommand cmd = new SqlCommand("sp_InsertRCA", conn))
+                        {
+                            cmd.CommandType = CommandType.StoredProcedure;
+                            cmd.Parameters.AddWithValue("@Matrix", row.Matrix ?? (object)DBNull.Value);
+                            cmd.Parameters.AddWithValue("@RCA1", row.RCA1 ?? (object)DBNull.Value);
+                            cmd.Parameters.AddWithValue("@RCA2", row.RCA2 ?? (object)DBNull.Value);
+                            cmd.Parameters.AddWithValue("@RCA3", row.RCA3 ?? (object)DBNull.Value);
+                            cmd.Parameters.AddWithValue("@ProgramID", processID ?? (object)DBNull.Value);
+                            cmd.Parameters.AddWithValue("@SubProgramID", SubProcesID ?? (object)DBNull.Value);
+
+                            await cmd.ExecuteNonQueryAsync();
+                        }
+                    }
+                }
+            }
+
+            return true; 
+        }
+
+
         public async Task UpdateAgentfeilds(List<UpdateAgentList> fields)
         {
             var ProgramID = fields.First().programId.ToString();
@@ -440,6 +538,25 @@ namespace QMS.DataBaseService
             }
 
          
+        }
+        public async Task<DataTable> CheckMatrix(string subprocedure)
+        {
+            DataTable dt = new DataTable();
+            using (SqlConnection conn = new SqlConnection(UserInfo.Dnycon))
+            {
+                await conn.OpenAsync();
+
+                using (SqlCommand cmd = new SqlCommand("checkmatrix", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.CommandTimeout = 0;
+
+                    cmd.Parameters.AddWithValue("@subprocedure", subprocedure);
+                    SqlDataAdapter adpt = new SqlDataAdapter(cmd);
+                    await Task.Run(() => adpt.Fill(dt));
+                }
+            }
+            return dt;
         }
 
         public async Task<DataTable> GetProcessListAsync()
@@ -1034,6 +1151,51 @@ namespace QMS.DataBaseService
                 
             }
         }
+
+
+        public async Task InsertRCA(List<RCAModelUpdate>? section)
+        {
+            using (SqlConnection conn = new SqlConnection(UserInfo.Dnycon))
+            {
+                await conn.OpenAsync();
+                using (SqlCommand cmd = new SqlCommand("deleterca", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@SubProgramID", section[0].subprogram);
+                    await cmd.ExecuteNonQueryAsync();
+                }
+            }
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(UserInfo.Dnycon))
+                {
+                    await conn.OpenAsync();
+
+                    foreach (var item in section)
+                    {
+                        using (SqlCommand cmd = new SqlCommand("dbo.Update_RCA", conn))
+                        {
+                            cmd.CommandType = CommandType.StoredProcedure;
+
+                            cmd.Parameters.AddWithValue("@Matrix", item.Matrix ?? (object)DBNull.Value);
+                            cmd.Parameters.AddWithValue("@RCA1", item.RCA1 ?? (object)DBNull.Value);
+                            cmd.Parameters.AddWithValue("@RCA2", item.RCA2 ?? (object)DBNull.Value);
+                            cmd.Parameters.AddWithValue("@RCA3", item.RCA3 ?? (object)DBNull.Value);
+                            cmd.Parameters.AddWithValue("@subprogram", item.subprogram ?? (object)DBNull.Value);
+
+                            await cmd.ExecuteNonQueryAsync();
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+        }
+
+
         public async Task<DataSet> GetSectionDropdownDataAsync()
         {
             DataSet ds = new DataSet();
@@ -1175,6 +1337,36 @@ namespace QMS.DataBaseService
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.CommandTimeout = 0;
                         cmd.Parameters.AddWithValue("@Operation", "GetSubDispositionGried");
+                        cmd.Parameters.AddWithValue("@processID", processID);
+                        cmd.Parameters.AddWithValue("@SubprocessID", SubprocessID);
+                        SqlDataAdapter adpt = new SqlDataAdapter(cmd);
+                        await Task.Run(() => adpt.Fill(dt));
+                    }
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+
+            }
+            return dt;
+        }
+
+        public async Task<DataTable> GetRCAAsync(int processID, int SubprocessID)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(UserInfo.Dnycon))
+                {
+                    await conn.OpenAsync();
+
+                    using (SqlCommand cmd = new SqlCommand("GETRCA", conn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.CommandTimeout = 0;
+                     
                         cmd.Parameters.AddWithValue("@processID", processID);
                         cmd.Parameters.AddWithValue("@SubprocessID", SubprocessID);
                         SqlDataAdapter adpt = new SqlDataAdapter(cmd);

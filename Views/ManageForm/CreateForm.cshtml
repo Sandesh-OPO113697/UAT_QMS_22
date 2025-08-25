@@ -377,6 +377,24 @@
 </div>
 
 
+<div class="card shadow mb-4" id="uploderca" >
+    <div class="card-header">
+        <strong class="card-title">Upload RCA List</strong> <small class="form-text text-muted">
+            <a href="/SampleFile/RCA.xls" download>Download Sample File</a>
+
+        </small>
+
+    </div>
+    <div class="card-body">
+        <form id="uploadForm" method="post" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-md-3">
+                    <input type="file" id="fileUploadrca" name="file" class="form-control" />
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
 
 
 <div class="card shadow mb-4" id="Predictive_CSAT" style="display:none;margin-top:15px">
@@ -650,6 +668,39 @@
         });
     }
 
+            function UpLoadDispoRCA() {
+        var fileInput = document.getElementById("fileUploadrca");
+
+        if (!fileInput.files || fileInput.files.length === 0) {
+            Swal.fire("Warning", "Please select a file to upload.", "warning");
+            return;
+        }
+
+        let programID = $("#ProgramID").val();
+        let subProgramID = $("#SUBProgramID").val();
+
+        var formData = new FormData();
+        formData.append("file", fileInput.files[0]);
+        formData.append("processID", programID);
+        formData.append("SubProcesID", subProgramID);
+
+        fetch("/ManageForm/BulkInsertRCA", {
+            method: "POST",
+            body: formData
+        })
+        .then(async response => {
+            let data = await response.json();
+
+            if (response.ok) {
+                Swal.fire("Success", data.message || "File uploaded successfully!", "success");
+            } else {
+                Swal.fire("Error", data.message || "File upload failed. Invalid Matrix values.", "error");
+            }
+        })
+        .catch(error => {
+            Swal.fire("Error", "Something went wrong: " + error, "error");
+        });
+    }
 
         function UpLoadDispo()
         {
@@ -903,59 +954,35 @@
             $("#createform").click(function () {
                 const fileUploadDispo = document.getElementById("fileUpload");
                 const fileUploadCategory = document.getElementById("fileUploadCategory");
+                 const fileUploadrca = document.getElementById("fileUploadrca");
 
                 const dispoSelected = fileUploadDispo.files.length > 0;
                 const categorySelected = fileUploadCategory.files.length > 0;
+
+                 if (!fileUploadrca ) {
+                        alert("Please select at RCA  file to upload.");
+                        return false;
+                    }
 
                 if (!dispoSelected && !categorySelected) {
                         alert("Please select at least one file to upload.");
                         return false;
                     }
+
                 if (dispoSelected && categorySelected) {
                     alert("Please select only one file from Disposition  and Category — not both.");
                     return false;
                 }
 
+               
 
-
-               UpLoadDispo();
-               UpLoadCategory();
+           
                 submitFormData();
+
         });
     });
 
-    function Uploadrating()
-    {
-         var tableData = [];
-
-
-        $("#RatingTable tbody tr").each(function () {
-            var row = {
-                id: $(this).find("td:eq(0)").text().trim(),
-                rating: $(this).find("td:eq(1)").text().trim()
-            };
-            tableData.push(row);
-        });
-
-        if (tableData.length === 0) {
-            alert("No data available to submit.");
-            return;
-        }
-
-        $.ajax({
-            url: "/YourController/YourAction",
-            type: "POST",
-            contentType: "application/json",
-            data: JSON.stringify({ ratings: tableData }),
-            success: function (response) {
-                alert("Form submitted successfully!");
-            },
-            error: function (xhr, status, error) {
-                console.error("Error:", error);
-                alert("Error submitting form. Please try again.");
-            }
-        });
-    }
+  
     function submitFormData() {
 
 
@@ -1034,18 +1061,16 @@
             isValid = false;
         }
 
-        
-
-        // if (!$("#yesCheckbox").is(":checked") && !$("#noCheckbox").is(":checked")) {
-        //     alert("Please select Zero Tolerance Behaviour.");
-        //      return;
-        //     isValid = false;
-        // }
+      
         console.log(JSON.stringify(formData2));
-
+      
         if (isValid) {
             insertData();
         }
+            UpLoadDispo();
+               UpLoadCategory();
+           UpLoadDispoRCA();
+
         $.ajax({
             url: '/ManageForm/InsertSectionFeilds',
             type: 'POST',

@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "OsHIr1IavZOI6vlkNJ3vJEL3M97WPMcqTl7hC/AGcWo=",
+  "Hash": "Rwz89V6Mj18tJMIsMyyl80TnC0fSnEbS0+8o5gad+Qw=",
   "Source": "QMS",
   "BasePath": "_content/QMS",
   "Mode": "Default",
@@ -4257,6 +4257,27 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\SampleFile\\dispo.xls"
+    },
+    {
+      "Identity": "D:\\Projects\\QMS_UAT\\wwwroot\\SampleFile\\RCA.xls",
+      "SourceId": "QMS",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Projects\\QMS_UAT\\wwwroot\\",
+      "BasePath": "_content/QMS",
+      "RelativePath": "SampleFile/RCA#[.{fingerprint}]?.xls",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "qnl95qfk4b",
+      "Integrity": "5pKqlVAFw90wPbNzbFt/elIsY7VlQkD7Y5oci5cCR0o=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\SampleFile\\RCA.xls"
     },
     {
       "Identity": "D:\\Projects\\QMS_UAT\\wwwroot\\SampleFile\\UploadCategory.xls",
@@ -20863,6 +20884,88 @@
         {
           "Name": "integrity",
           "Value": "sha256-kdN4JOlBn06SQrRBZUa1LpLXwiHOBt69Vy25wdxoETw="
+        }
+      ]
+    },
+    {
+      "Route": "SampleFile/RCA.qnl95qfk4b.xls",
+      "AssetFile": "D:\\Projects\\QMS_UAT\\wwwroot\\SampleFile\\RCA.xls",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "23040"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/vnd.ms-excel"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"5pKqlVAFw90wPbNzbFt/elIsY7VlQkD7Y5oci5cCR0o=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 25 Aug 2025 08:29:31 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "qnl95qfk4b"
+        },
+        {
+          "Name": "label",
+          "Value": "SampleFile/RCA.xls"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-5pKqlVAFw90wPbNzbFt/elIsY7VlQkD7Y5oci5cCR0o="
+        }
+      ]
+    },
+    {
+      "Route": "SampleFile/RCA.xls",
+      "AssetFile": "D:\\Projects\\QMS_UAT\\wwwroot\\SampleFile\\RCA.xls",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "23040"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/vnd.ms-excel"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"5pKqlVAFw90wPbNzbFt/elIsY7VlQkD7Y5oci5cCR0o=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 25 Aug 2025 08:29:31 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-5pKqlVAFw90wPbNzbFt/elIsY7VlQkD7Y5oci5cCR0o="
         }
       ]
     },

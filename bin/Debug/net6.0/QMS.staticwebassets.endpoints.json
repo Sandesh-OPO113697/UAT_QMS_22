@@ -1971,6 +1971,88 @@
       ]
     },
     {
+      "Route": "SampleFile/RCA.qnl95qfk4b.xls",
+      "AssetFile": "SampleFile/RCA.xls",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "23040"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/vnd.ms-excel"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"5pKqlVAFw90wPbNzbFt/elIsY7VlQkD7Y5oci5cCR0o=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 25 Aug 2025 08:29:31 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "qnl95qfk4b"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-5pKqlVAFw90wPbNzbFt/elIsY7VlQkD7Y5oci5cCR0o="
+        },
+        {
+          "Name": "label",
+          "Value": "SampleFile/RCA.xls"
+        }
+      ]
+    },
+    {
+      "Route": "SampleFile/RCA.xls",
+      "AssetFile": "SampleFile/RCA.xls",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "23040"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/vnd.ms-excel"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"5pKqlVAFw90wPbNzbFt/elIsY7VlQkD7Y5oci5cCR0o=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 25 Aug 2025 08:29:31 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-5pKqlVAFw90wPbNzbFt/elIsY7VlQkD7Y5oci5cCR0o="
+        }
+      ]
+    },
+    {
       "Route": "SampleFile/UploadCategory.5z03e0hi32.xls",
       "AssetFile": "SampleFile/UploadCategory.xls",
       "Selectors": [],

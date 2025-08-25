@@ -2636,20 +2636,7 @@
         tableHead.empty();
         tableBody.empty();
 
-        $.ajax({
-            type: "GET",
-            url: "/Monitor/GetRCAValues",
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            success: function (response) {
-                if (!response.success) {
-                    console.error("Failed to fetch RCA values.");
-                    return;
-                }
-
-                let rca1Options = generateDropdownOptions(response.rca1);
-                let rca2Options = generateDropdownOptions(response.rca2);
-                let rca3Options = generateDropdownOptions(response.rca3);
+       
 
                 if (type === "Predictive") {
 
@@ -2664,7 +2651,7 @@
                         "Predictive - Probable escalation"
                     ];
 
-                    // Find matching headers
+              
                     data.forEach(item => {
                         allHeaders.forEach(header => {
                             if (item.text.toLowerCase().includes(header.toLowerCase())) {
@@ -2675,20 +2662,20 @@
                         });
                     });
 
-                    // No match found
+                 
                     if (matchedHeaders.length === 0) {
                         tableHead.append("<th>No Matching Predictive Header</th>");
                         return;
                     }
 
-                    // Add header row
+                  
                     matchedHeaders.forEach(header => {
                         tableHead.append(`<th>${header}</th>`);
                     });
 
-                    // Show only one row (index 0)
+                  
                     data.forEach((item, index) => {
-                        if (index > 0) return; // Skip others
+                        if (index > 0) return;
 
                         let row = "<tr>";
                         matchedHeaders.forEach(header => {
@@ -2732,7 +2719,7 @@
                     });
 
                 } else if (type === "RootCause") {
-                    // Static headers for RootCause
+                  
                     tableHead.html(`
                         <th>Metric RCA</th>
                         <th>Controllable</th>
@@ -2760,20 +2747,18 @@
                                 </td>
                                 <td>
                                     <select class="qa-rating form-control rca1" data-index="${index}">
-                                        <option value="">Select RCA 1</option>
-                                        ${generateDropdownOptions(response.rca1, item.rca1)}
+                                
                                     </select>
                                 </td>
                                 <td>
                                     <select class="qa-rating form-control rca2" data-index="${index}">
-                                        <option value="">Select RCA 2</option>
-                                        ${generateDropdownOptions(response.rca2, item.rca2)}
+                                      
+                                       
                                     </select>
                                 </td>
                                 <td>
                                     <select class="qa-rating form-control rca3" data-index="${index}">
-                                        <option value="">Select RCA 3</option>
-                                        ${generateDropdownOptions(response.rca3, item.rca3)}
+                                   
                                     </select>
                                 </td>
                                 <td>
@@ -2783,133 +2768,133 @@
                         tableBody.append(row);
                     });
                 }
+           
+       
+    }
+        $(document).on("change", ".qa-rating:not(.rca1,.rca2,.rca3)", function () {
+        let $row = $(this).closest("tr");
+        let labelText = $row.find("label").text();
+        let labelValue = $row.find("label").data("value");
+        let selectedValue = $(this).val();
+
+        callOne(labelValue, labelText, selectedValue, $row);
+    });
+        function callRCA3(value, text, rca1Value, rca2Value, $row) {
+        var selectedValue = document.getElementById("SUBProgramID").value;
+
+        $.ajax({
+            url: "/Monitor/GetRCA3", // backend endpoint
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify({
+                value: selectedValue, // SUBProgramID
+                text: text,
+                rca1: rca1Value,
+                rca2: rca2Value
+            }),
+            success: function (res) {
+                console.log("RCA 3 Response:", res);
+
+                let $rca3 = $row.find(".rca3");
+                $rca3.empty().append(`<option value="">Select RCA 3</option>`);
+
+                res.forEach(opt => {
+                    let selected = opt.selected ? "selected" : "";
+                    $rca3.append(`<option value="${opt.value}" ${selected}>${opt.text}</option>`);
+                });
             },
             error: function (xhr, status, error) {
-                console.error("Error occurred: " + error);
+                console.error(xhr.responseText);
+                alert("Error fetching RCA 3 options: " + error);
+            }
+        });
+    }
+        $(document).on("change", ".rca2", function () {
+        let $row = $(this).closest("tr");
+        let labelText = $row.find("label").text();
+        let labelValue = $row.find("label").data("value");
+        let rca1Value = $row.find(".rca1").val(); // selected RCA1
+        let rca2Value = $(this).val();            // selected RCA2
+
+        callRCA3(labelValue, labelText, rca1Value, rca2Value, $row);
+    });
+
+        $(document).on("change", ".rca1", function () {
+        let $row = $(this).closest("tr");
+        let labelText = $row.find("label").text();
+        let labelValue = $row.find("label").data("value");
+        let rca1Value = $(this).val(); // selected RCA1 value
+
+        callRCA2(labelValue, labelText, rca1Value, $row);
+    });
+
+        function callRCA2(value, text, rca1Value, $row) {
+        var selectedValue = document.getElementById("SUBProgramID").value;
+
+        $.ajax({
+            url: "/Monitor/GetRCA2", // new backend endpoint
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify({
+                value: selectedValue, // SUBProgramID
+                text: text,
+                rca1: rca1Value        // selected RCA1
+            }),
+            success: function (res) {
+                console.log("RCA 2 Response:", res);
+
+                let $rca2 = $row.find(".rca2");
+                $rca2.empty().append(`<option value="">Select RCA 2</option>`);
+
+                res.forEach(opt => {
+                    let selected = opt.selected ? "selected" : "";
+                    $rca2.append(`<option value="${opt.value}" ${selected}>${opt.text}</option>`);
+                });
+            },
+            error: function (xhr, status, error) {
+                console.error(xhr.responseText);
+                alert("Error fetching RCA 2 options: " + error);
+            }
+        });
+    }
+
+    function callOne(value, text, controllable, $row) {
+        var selectedValue = document.getElementById("SUBProgramID").value;
+
+        console.log(JSON.stringify({
+            value: selectedValue,
+            text: text,
+            controllable: controllable
+        }));
+
+        $.ajax({
+            url: "/Monitor/GetRCA1",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify({
+                value: selectedValue,
+                text: text,
+                controllable: controllable
+            }),
+            success: function (res) {
+                console.log("RCA 1 Response:", JSON.stringify(res));
+
+                let $rca1 = $row.find(".rca1");
+                $rca1.empty().append(`<option value="">Select RCA 1</option>`);
+
+                res.forEach(opt => {
+                    let selected = opt.selected ? "selected" : "";
+                    $rca1.append(`<option value="${opt.value}" ${selected}>${opt.text}</option>`);
+                });
+            },
+            error: function (xhr, status, error) {
+                console.error(xhr.responseText);
+                alert("Error fetching RCA 1 options: " + error);
             }
         });
     }
 
 
-    @*   function populateTable(tableId, data, type) {
-        let tableBody = $(tableId + " tbody");
-        tableBody.empty();
-
-        $.ajax({
-            type: "GET",
-            url: "/Monitor/GetRCAValues",
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            success: function (response) {
-                if (!response.success) {
-                    console.error("Failed to fetch RCA values.");
-                    return;
-                }
-
-                console.log("Rec List");
-
-                console.log(JSON.stringify(response));
-                let rca1Options = generateDropdownOptions(response.rca1);
-                let rca2Options = generateDropdownOptions(response.rca2);
-                let rca3Options = generateDropdownOptions(response.rca3);
-                let headers = [];
-            $(tableId + " thead th").each(function () {
-                headers.push($(this).text().trim().toLowerCase()); // normalize
-            });
-                data.forEach((item, index) => {
-                    let extraColumns = "";
-
-                    if (type === "RootCause") {
-                        extraColumns = `
-                            <td>
-                                <select class="qa-rating form-control" data-index="${index}">
-                                    <option value="">Select Controllable</option>
-                                    <option value="Yes" ${item.controllable === "Yes" ? "selected" : ""}>Yes</option>
-                                    <option value="No" ${item.controllable === "No" ? "selected" : ""}>No</option>
-                                </select>
-                            </td>
-                            <td>
-                                <select class="qa-rating form-control rca1" data-index="${index}">
-                                    <option value="">Select RCA 1</option>
-                                    ${generateDropdownOptions(response.rca1, item.rca1)}
-                                </select>
-                            </td>
-                            <td>
-                                <select class="qa-rating form-control rca2" data-index="${index}">
-                                    <option value="">Select RCA 2</option>
-                                    ${generateDropdownOptions(response.rca2, item.rca2)}
-                                </select>
-                            </td>
-                            <td>
-                                <select class="qa-rating form-control rca3" data-index="${index}">
-                                    <option value="">Select RCA 3</option>
-                                    ${generateDropdownOptions(response.rca3, item.rca3)}
-                                </select>
-                            </td>
-                            <td>
-                                <input type="text" class="form-control" placeholder="Enter value" value="${item.textValue || ''}" />
-                            </td>`;
-                    }
-                        else if (type === "Predictive") {
-                                        extraColumns = `
-                                        <td>
-                                            <select class="qa-rating form-control" data-index="${index}">
-                                                <option value="">Select NPS</option>
-                                                <option value="Positive">Positive</option>
-                                                <option value="Neutral">Neutral</option> 
-                                                <option value="Negative">Negative</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <select class="qa-rating form-control" data-index="${index}">
-                                                <option value="">Select FCR</option>
-                                                <option value="YES">YES</option>
-                                                <option value="NO">NO</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <select class="qa-rating form-control" data-index="${index}">
-                                                <option value="">Select Repeat</option>
-                                                <option value="YES">YES</option>
-                                                <option value="NO">NO</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <select class="qa-rating form-control" data-index="${index}">
-                                                <option value="">Select Sales effort</option>
-                                                <option value="YES">YES</option>
-                                                <option value="NO">NO</option>
-                                            </select>
-                                        </td>
-                                         <td>
-                                            <select class="qa-rating form-control" data-index="${index}">
-                                                <option value="">Select Collection effort</option>
-                                                <option value="YES">YES</option>
-                                                <option value="NO">NO</option>
-                                            </select>
-                                        </td>
-                                        <td>
-                                            <select class="qa-rating form-control" data-index="${index}">
-                                                <option value="">Select Escalation</option>
-                                                <option value="YES">YES</option>
-                                                <option value="NO">NO</option>
-                                            </select>
-                                        </td>`;
-                                    }
-
-                    let row = `<tr>
-
-                        <td>${item.text}</td>
-                        ${extraColumns}
-                    </tr>`;
-                    tableBody.append(row);
-                });
-            },
-            error: function (xhr, status, error) {
-                console.error("Error occurred: " + error);
-            }
-        });
-    } *@
 
     function generateDropdownOptions(data, selectedValue = "") {
         return data.map(item => `

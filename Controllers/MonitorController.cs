@@ -7,6 +7,7 @@ using QMS.Models;
 using System.ComponentModel;
 using System.Data;
 using System.Threading.Tasks;
+using System.Transactions;
 
 namespace QMS.Controllers
 {
@@ -25,6 +26,76 @@ namespace QMS.Controllers
             dl_monitor = dmmonoi;
             this.dlagent = dlagent;
         }
+        [HttpPost]
+        public async Task<IActionResult> GetRCA3([FromBody] RCARequest request)
+        {
+            DataSet ds = await dl_monitor.GetRCA3value(request.text, request.value);
+
+            var rcaOptions = new List<RCAOption>();
+            if (ds != null && ds.Tables.Count > 0)
+            {
+                foreach (DataRow row in ds.Tables[0].Rows)
+                {
+                    rcaOptions.Add(new RCAOption
+                    {
+                        Value = row["RCA3"].ToString(),
+                        Text = row["RCA3"].ToString(),
+
+                    });
+                }
+            }
+
+            return Ok(rcaOptions);
+        }
+        [HttpPost]
+        public async Task<IActionResult> GetRCA2([FromBody] RCARequest request)
+        {
+            DataSet ds = await dl_monitor.GetRCA2value(request.text, request.value);
+
+            var rcaOptions = new List<RCAOption>();
+            if (ds != null && ds.Tables.Count > 0)
+            {
+                foreach (DataRow row in ds.Tables[0].Rows)
+                {
+                    rcaOptions.Add(new RCAOption
+                    {
+                        Value = row["RCA2"].ToString(),
+                        Text = row["RCA2"].ToString(),
+                       
+                    });
+                }
+            }
+
+            return Ok(rcaOptions);
+        }
+
+        
+        [HttpPost]
+        public async Task< IActionResult> GetRCA1([FromBody] RCARequest request)
+        {
+            DataSet ds = await dl_monitor.GetRCA1value(request.text, request.value);
+
+            var items = new List<SelectListItem>();
+
+            if (ds != null && ds.Tables.Count > 0)
+            {
+                foreach (DataRow row in ds.Tables[0].Rows)
+                {
+                    items.Add(new SelectListItem
+                    {
+                        Value = row["RCA1"].ToString(),
+                        Text = row["RCA1"].ToString(),
+                        
+                    });
+                }
+            }
+
+        
+         
+
+            return Ok(items);
+        }
+    
 
         [HttpGet]
         public async  Task< IActionResult> TransactionDetails(string transactionId)

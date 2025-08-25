@@ -51,7 +51,20 @@ namespace QMS.Controllers
             await dl_FormBuilder.BuilkDispoUpload(file , processID , SubProcesID);
             return Ok();
         }
-       [HttpPost]
+
+
+        [HttpPost]
+        public async Task<IActionResult> BulkInsertRCA(IFormFile file, string processID, string SubProcesID)
+        {
+            bool status = await dl_FormBuilder.BuilkRCAUpload(file, processID, SubProcesID);
+
+            if (status)
+                return Ok(new { message = "RCA data inserted successfully." });
+            else
+                return BadRequest(new { message = "Validation failed. One or more Matrix values are invalid." });
+        }
+
+        [HttpPost]
         public async Task< JsonResult> SaveAgents([FromBody] AgentRequestModel agents)
         {
             await dl_FormBuilder.UpdateAgentfeilds(agents.Agents);
@@ -483,6 +496,12 @@ namespace QMS.Controllers
 
         }
 
+        [HttpPost]
+        public async Task<IActionResult> InsertAll([FromBody] List<RCAModelUpdate> data)
+        {
+            await dl_FormBuilder.InsertRCA(data);
+            return Ok(new { success = true });
+        }
 
         public async Task<IActionResult> GetSectionGried([FromBody] Process_SUbProcess id)
         {
@@ -492,6 +511,7 @@ namespace QMS.Controllers
                 var dataTable2 = await dl_FormBuilder.GetAgentGriedAsync(id.ProcessID, id.SUBProcessID);
                 var dataTable3 = await dl_FormBuilder.GetDispostionGriedAsync(id.ProcessID, id.SUBProcessID);
                 var dataTable4 = await dl_FormBuilder.GetSubDispositionriedAsync(id.ProcessID, id.SUBProcessID);
+                var dataTable5 = await dl_FormBuilder.GetRCAAsync(id.ProcessID, id.SUBProcessID);
                 DataTable DynamicFeild = await dl_FormBuilder.GetDynamicGriedAsync(id.ProcessID, id.SUBProcessID);
 
 
@@ -543,6 +563,13 @@ namespace QMS.Controllers
                     SubDisposition = row.Field<string>("SubDisposition")
 
 
+                }).ToList();
+                var rcalist = dataTable5.AsEnumerable().Select(row => new RCAModel
+                {
+                    Matrix  = row.Field<string>("Matrix"),
+                    RCA1 = row.Field<string>("RCA1"),
+                    RCA2 = row.Field<string>("RCA2"),
+                      RCA3 = row.Field<string>("RCA3")
                 }).ToList();
 
 
@@ -606,7 +633,8 @@ namespace QMS.Controllers
                     agentgried= agentgried,
                     dispositiongried= dispositiongried,
                     subdispositiongried=subdispositiongried,
-                    filteredRatingList=filteredRatingList
+                    filteredRatingList=filteredRatingList,
+                    rcalist=rcalist
                 });
             }
             catch (Exception ex)
