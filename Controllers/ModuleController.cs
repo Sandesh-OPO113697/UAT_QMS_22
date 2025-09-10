@@ -327,6 +327,8 @@ namespace QMS.Controllers
                             return RedirectToAction("ActionOnCalibration", "Calibration");
                         case "Acknowledge Coaching Plan":
                             return RedirectToAction("Acknowledge_Coaching_Plan", "QAManager");
+                        case "Assessments":
+                            return RedirectToAction("Dashboard", "Assessment");
 
                         default:
                             return View();
@@ -348,6 +350,7 @@ namespace QMS.Controllers
                             return RedirectToAction("ActionOnCalibration", "Calibration");
                         case "Acknowledge Coaching Plan":
                             return RedirectToAction("Acknowledge_Coaching_Plan", "QAManager");
+                       
 
                         default:
                             return View();
@@ -367,7 +370,9 @@ namespace QMS.Controllers
                             return RedirectToAction("ActionOnCalibration", "Calibration");
                         case "Acknowledge Coaching Plan":
                             return RedirectToAction("Acknowledge_Coaching_Plan", "QAManager");
-
+                        case "Assessments":
+                            return RedirectToAction( "Dashboard", "Assessment");
+                         
                         default:
                             return View();
                     }
@@ -391,6 +396,8 @@ namespace QMS.Controllers
                             return RedirectToAction("ActionOnCalibration", "Calibration");
                         case "Acknowledge Coaching Plan":
                             return RedirectToAction("Acknowledge_Coaching_Plan", "QAManager");
+                        case "Assessments":
+                            return RedirectToAction("Dashboard", "Assessment");
 
                         default:
                             return View();
@@ -406,7 +413,9 @@ namespace QMS.Controllers
                             return RedirectToAction("ZtTriggerSignOff", "QAManager");
                         case "Action exceptions (ZT & Coching Plan)":
                             return RedirectToAction("DashBoard", "Coaching");
-                        
+                        case "Assessments":
+                            return RedirectToAction("Dashboard", "Assessment");
+
 
                         default:
                             return View();
@@ -421,6 +430,7 @@ namespace QMS.Controllers
                             return RedirectToAction("Dashboard", "HR");
                         case "Action exceptions (ZT & Coching Plan)":
                             return RedirectToAction("Dashboard", "HR");
+                       
 
 
                         default:

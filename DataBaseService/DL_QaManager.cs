@@ -98,6 +98,35 @@ namespace QMS.DataBaseService
             return dt;
         }
 
+
+        public async Task<DataTable> GetTransactionID(string AgentID)
+        {
+
+            DataTable dt = new DataTable();
+            try
+            {
+                using (SqlConnection con = new SqlConnection(UserInfo.Dnycon))
+                {
+                    await con.OpenAsync();
+                    using (SqlCommand cmd = new SqlCommand("AgentSurveyDetails", con))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@Operation", "TransactionID");
+                        cmd.Parameters.AddWithValue("@AgentID", AgentID);
+
+                        SqlDataAdapter adpt = new SqlDataAdapter(cmd);
+                        adpt.Fill(dt);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+
+            }
+
+            return dt;
+        }
+
         public async Task<int> UpdateAgentacknowledements()
         {
             string UserNameENC = await _enc.EncryptAsync(UserInfo.UserName);

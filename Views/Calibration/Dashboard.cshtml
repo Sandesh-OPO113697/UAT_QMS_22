@@ -784,7 +784,98 @@
         });
     }
 
-      async function onSubProgramChange() {
+    //          async function onSubProgramChange() {
+    //     const selectedValue = $('#SUBProgramID').val();
+    //     if (selectedValue === '') {
+    //         alert('Please select a valid Sub Program Name.');
+    //         return;
+    //     }
+
+    //     const programId = $('#ProgramID').val();
+
+    //     try {
+    //         // ✅ Fetch Agent list
+    //         const agentResponse = await fetch("/UpdateManagement/getTlAndAgentList", {
+    //             method: "POST",
+    //             headers: { "Content-Type": "application/json; charset=utf-8" },
+    //             body: JSON.stringify({ SUBProcessID: selectedValue, ProcessID: programId })
+    //         });
+    //         const agentData = await agentResponse.json();
+
+    //         const agentDropdown = $('#AgentID');
+    //         agentDropdown.empty();
+    //         agentDropdown.append('<option value="">Select Agent</option>');
+
+    //         agentData.agentTlList.forEach(function (agent) {
+    //             agentDropdown.append('<option value="' + agent.empCode + '">' + agent.empCode + '</option>');
+    //         });
+
+    //         // ✅ Fetch QA Manager + TL list
+    //         const qaResponse = await fetch("/Coaching/getQaManagertAnTlListListAccount", {
+    //             method: "POST",
+    //             headers: { "Content-Type": "application/json; charset=utf-8" },
+    //             body: JSON.stringify({ SUBProcessID: selectedValue, ProcessID: programId })
+    //         });
+    //         const qaData = await qaResponse.json();
+
+    //         // ✅ Clear existing checkboxes
+    //         $('#checkbox-list').empty();
+
+    //         if (qaData.agentTlList && Array.isArray(qaData.agentTlList)) {
+    //             // Add "Select All" checkbox
+    //             $('#checkbox-list').append(`
+    //                 <label style="display:block; padding:5px; font-weight:bold;">
+    //                     <input type="checkbox" id="select-all" />
+    //                     Select All
+    //                 </label>
+    //             `);
+
+    //             // Add participant checkboxes
+    //             qaData.agentTlList.forEach(function (agent) {
+    //                 $('#checkbox-list').append(`
+    //                     <label style="display:block; padding:5px;">
+    //                         <input type="checkbox" class="participant-checkbox" value="${agent.userName}" />
+    //                         ${agent.userName}
+    //                     </label>
+    //                 `);
+    //             });
+
+    //             // ✅ Handle Select All logic
+    //             $('#select-all').on('change', function () {
+    //                 const isChecked = $(this).prop('checked');
+    //                 $('.participant-checkbox').prop('checked', isChecked);
+    //                 if (typeof updateSelection === 'function') {
+    //                     updateSelection();
+    //                 }
+    //             });
+
+    //             // ✅ Keep Select All in sync with individual checkboxes
+    //             $(document).off('change', '.participant-checkbox').on('change', '.participant-checkbox', function () {
+    //                 const total = $('.participant-checkbox').length;
+    //                 const checked = $('.participant-checkbox:checked').length;
+
+    //                 // If all checked → Select All checked
+    //                 $('#select-all').prop('checked', total === checked);
+
+    //                 if (typeof updateSelection === 'function') {
+    //                     updateSelection();
+    //                 }
+    //             });
+    //         }
+
+    //         // ✅ Re-init Select2 dropdown
+    //         $('#Participants').select2({
+    //             placeholder: 'Select Participants',
+    //             allowClear: true
+    //         });
+
+    //     } catch (error) {
+    //         console.error("Error occurred:", error);
+    //     }
+    // }
+
+
+        async function onSubProgramChange() {
         const selectedValue = $('#SUBProgramID').val();
         if (selectedValue === '') {
             alert('Please select a valid Sub Program Name.');
@@ -794,7 +885,7 @@
         const programId = $('#ProgramID').val();
 
         try {
-
+            // ✅ Fetch Agent list
             const agentResponse = await fetch("/UpdateManagement/getTlAndAgentList", {
                 method: "POST",
                 headers: { "Content-Type": "application/json; charset=utf-8" },
@@ -810,49 +901,83 @@
                 agentDropdown.append('<option value="' + agent.empCode + '">' + agent.empCode + '</option>');
             });
 
-            const qaResponse = await fetch("/Coaching/getQaManagertAnTlListList", {
+            // ✅ Fetch QA Manager + TL list
+            const qaResponse = await fetch("/Coaching/getQaManagertAnTlListListAccount", {
                 method: "POST",
                 headers: { "Content-Type": "application/json; charset=utf-8" },
                 body: JSON.stringify({ SUBProcessID: selectedValue, ProcessID: programId })
             });
             const qaData = await qaResponse.json();
 
-            // $('#Participants').find('option:not(:first)').remove();
-            // if (qaData.agentTlList && Array.isArray(qaData.agentTlList)) {
-            //     qaData.agentTlList.forEach(function (agent) {
-            //         $('#Participants').append(
-            //             $('<option>', {
-            //                 value: agent.userName,
-            //                 text: agent.userName
-            //             })
-            //         );
-            //     });
-            // }
+            // ✅ Clear existing checkboxes
+            $('#checkbox-list').empty();
 
-               // Clear existing checkboxes
-    $('#checkbox-list').empty();
+            if (qaData.agentTlList && Array.isArray(qaData.agentTlList) && qaData.agentTlList.length > 0) {
+                // Add "Select All" checkbox
+                $('#checkbox-list').append(`
+                    <label style="display:block; padding:5px; font-weight:bold;">
+                        <input type="checkbox" id="select-all" />
+                        Select All
+                    </label>
+                `);
 
-    // Add new checkboxes from `qaData.agentTlList`
-    if (qaData.agentTlList && Array.isArray(qaData.agentTlList)) {
-        qaData.agentTlList.forEach(function (agent) {
-            $('#checkbox-list').append(`
-                <label style="display:block; padding:5px;">
-                    <input type="checkbox" value="${agent.userName}" onchange="updateSelection()" />
-                    ${agent.userName}
-                </label>
-            `);
-        });
-    }
+                // Add participant checkboxes
+                qaData.agentTlList.forEach(function (agent) {
+                    $('#checkbox-list').append(`
+                        <label style="display:block; padding:5px;">
+                            <input type="checkbox" class="participant-checkbox" value="${agent.userName}" />
+                            ${agent.userName}
+                        </label>
+                    `);
+                });
 
+                // ✅ Handle Select All logic
+                $('#select-all').on('change', function () {
+                    const isChecked = $(this).prop('checked');
+                    $('.participant-checkbox').prop('checked', isChecked);
+                    if (typeof updateSelection === 'function') {
+                        updateSelection();
+                    }
+                });
 
-                $('#Participants').select2({
-        placeholder: 'Select Participants',
-        allowClear: true
-    });
+                // ✅ Keep Select All in sync with individual checkboxes
+                $(document).off('change', '.participant-checkbox').on('change', '.participant-checkbox', function () {
+                    const total = $('.participant-checkbox').length;
+                    const checked = $('.participant-checkbox:checked').length;
+                    $('#select-all').prop('checked', total === checked);
+
+                    if (typeof updateSelection === 'function') {
+                        updateSelection();
+                    }
+                });
+
+                // ✅ Show checkbox list after data loads
+                $('#checkbox-list').show();
+            } else {
+                $('#checkbox-list').hide();
+            }
+
+            // ✅ Re-init Select2 dropdown
+            $('#Participants').select2({
+                placeholder: 'Select Participants',
+                allowClear: true
+            });
+
         } catch (error) {
             console.error("Error occurred:", error);
         }
     }
+
+    // ✅ Hide checkbox list when clicking Participants dropdown
+    $(document).ready(function () {
+        $('#checkbox-list').hide();
+
+        $('#Participants').on('select2:opening', function () {
+            $('#checkbox-list').hide();
+        });
+    });
+
+
 
 
     function toggleDropdown() {

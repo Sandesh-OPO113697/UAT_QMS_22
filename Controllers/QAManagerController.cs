@@ -56,6 +56,29 @@ namespace QMS.Controllers
             }
         }
 
+        public async Task<IActionResult> onlyTransactionID([FromBody] DropDawnString id)
+        {
+            try
+            {
+
+                DataTable dt = await dl_qa.GetTransactionID(id.ID);
+                var performanceList = new List<string>();
+
+                if (dt.Rows.Count > 0)
+                {
+                    foreach (DataRow row in dt.Rows)
+                    {
+                        performanceList.Add(Convert.ToString(row["TransactionID"]));
+                    }
+                }
+                return Json(new { performance = performanceList });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { test = "" });
+            }
+        }
+
         public async Task<IActionResult> Survey()
         {
             DataTable dt = await _dlamin.GetProcessListAsync();

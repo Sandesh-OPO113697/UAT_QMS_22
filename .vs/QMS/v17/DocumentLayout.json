@@ -1,12 +1,496 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\Projects\\QMS_UAT\\",
-  "Documents": [],
+  "WorkspaceRootPath": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\databaseservice\\dl_monitoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:databaseservice\\dl_monitoring.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\controllers\\monitorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:controllers\\monitorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\superadmin\\createaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\superadmin\\createaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\monitor\\callmonitor.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\monitor\\callmonitor.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\notpad\\usenotpad.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\notpad\\usenotpad.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\agent\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\agent\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\assessment\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\assessment\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\qamanager\\survey.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\qamanager\\survey.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\controllers\\qamanagercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:controllers\\qamanagercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\databaseservice\\dl_qamanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:databaseservice\\dl_qamanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\controllers\\calibrationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:controllers\\calibrationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\databaseservice\\dl_coaching.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:databaseservice\\dl_coaching.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\calibration\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\calibration\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\agent\\attemptagentsurvey.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\agent\\attemptagentsurvey.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\databaseservice\\dl_admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:databaseservice\\dl_admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\manageform\\createform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\manageform\\createform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\controllers\\modulecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:controllers\\modulecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\monitorsupervsior\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\monitorsupervsior\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\models\\assessmentpageviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:models\\assessmentpageviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\controllers\\operationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:controllers\\operationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\manageform\\editform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\manageform\\editform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\controllers\\hrcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:controllers\\hrcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\operation\\uploadapr.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\operation\\uploadapr.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\hr\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\hr\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\manageform\\formbuilder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\manageform\\formbuilder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|d:\\qms development mvc uat and dev code\\uat\\qms_final_repo\\views\\manageform\\viewform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{08A8DE0A-D8E1-6486-719D-3D48BC155EDB}|QMS.csproj|solutionrelative:views\\manageform\\viewform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MonitorController.cs",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\MonitorController.cs",
+              "RelativeDocumentMoniker": "Controllers\\MonitorController.cs",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\MonitorController.cs",
+              "RelativeToolTip": "Controllers\\MonitorController.cs",
+              "ViewState": "AgIAAEwBAAAAAAAAAAASwHQBAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-10T06:47:49.507Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "dl_Monitoring.cs",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\DataBaseService\\dl_Monitoring.cs",
+              "RelativeDocumentMoniker": "DataBaseService\\dl_Monitoring.cs",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\DataBaseService\\dl_Monitoring.cs",
+              "RelativeToolTip": "DataBaseService\\dl_Monitoring.cs",
+              "ViewState": "AgIAAC0EAAAAAAAAAAAowMUEAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-10T06:28:20.233Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CreateAccount.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\SuperAdmin\\CreateAccount.cshtml",
+              "RelativeDocumentMoniker": "Views\\SuperAdmin\\CreateAccount.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\SuperAdmin\\CreateAccount.cshtml",
+              "RelativeToolTip": "Views\\SuperAdmin\\CreateAccount.cshtml",
+              "ViewState": "AgIAAHQAAAAAAAAAAAAAAH4AAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-10T06:28:06.753Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "UseNotpad.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Notpad\\UseNotpad.cshtml",
+              "RelativeDocumentMoniker": "Views\\Notpad\\UseNotpad.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Notpad\\UseNotpad.cshtml",
+              "RelativeToolTip": "Views\\Notpad\\UseNotpad.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-10T06:01:17.36Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "CalibrationController.cs",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\CalibrationController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CalibrationController.cs",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\CalibrationController.cs",
+              "RelativeToolTip": "Controllers\\CalibrationController.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAowFAAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T10:44:52.592Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "QAManagerController.cs",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\QAManagerController.cs",
+              "RelativeDocumentMoniker": "Controllers\\QAManagerController.cs",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\QAManagerController.cs",
+              "RelativeToolTip": "Controllers\\QAManagerController.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAApwCAAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T08:10:06.859Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Dl_Coaching.cs",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\DataBaseService\\Dl_Coaching.cs",
+              "RelativeDocumentMoniker": "DataBaseService\\Dl_Coaching.cs",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\DataBaseService\\Dl_Coaching.cs",
+              "RelativeToolTip": "DataBaseService\\Dl_Coaching.cs",
+              "ViewState": "AgIAAIQBAAAAAAAAAAApwIwBAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T10:47:17.145Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CallMonitor.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Monitor\\CallMonitor.cshtml",
+              "RelativeDocumentMoniker": "Views\\Monitor\\CallMonitor.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Monitor\\CallMonitor.cshtml",
+              "RelativeToolTip": "Views\\Monitor\\CallMonitor.cshtml",
+              "ViewState": "AgIAAKECAAAAAAAAAIAwwC0DAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-29T07:53:55.499Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "dashboard.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Assessment\\dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Assessment\\dashboard.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Assessment\\dashboard.cshtml",
+              "RelativeToolTip": "Views\\Assessment\\dashboard.cshtml",
+              "ViewState": "AgIAAJkBAAAAAAAAAAAwwNgBAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-09T11:22:05.048Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Survey.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\QAManager\\Survey.cshtml",
+              "RelativeDocumentMoniker": "Views\\QAManager\\Survey.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\QAManager\\Survey.cshtml",
+              "RelativeToolTip": "Views\\QAManager\\Survey.cshtml",
+              "ViewState": "AgIAAJMAAAAAAAAAAAAiwKUAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-09T12:32:36.826Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Agent\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Agent\\Dashboard.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Agent\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Agent\\Dashboard.cshtml",
+              "ViewState": "AgIAABcBAAAAAAAAAAAvwCkBAABdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-09T07:22:41.177Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "DL_QaManager.cs",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\DataBaseService\\DL_QaManager.cs",
+              "RelativeDocumentMoniker": "DataBaseService\\DL_QaManager.cs",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\DataBaseService\\DL_QaManager.cs",
+              "RelativeToolTip": "DataBaseService\\DL_QaManager.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAApwDMAAABfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T12:52:27.787Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "AttemptAgentSurvey.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Agent\\AttemptAgentSurvey.cshtml",
+              "RelativeDocumentMoniker": "Views\\Agent\\AttemptAgentSurvey.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Agent\\AttemptAgentSurvey.cshtml",
+              "RelativeToolTip": "Views\\Agent\\AttemptAgentSurvey.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-09T12:18:23.169Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Calibration\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Calibration\\Dashboard.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Calibration\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Calibration\\Dashboard.cshtml",
+              "ViewState": "AgIAALcDAAAAAAAAAAAiwNEDAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-09T10:43:29.978Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Dl_Admin.cs",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\DataBaseService\\Dl_Admin.cs",
+              "RelativeDocumentMoniker": "DataBaseService\\Dl_Admin.cs",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\DataBaseService\\Dl_Admin.cs",
+              "RelativeToolTip": "DataBaseService\\Dl_Admin.cs",
+              "ViewState": "AgIAALgCAAAAAAAAAIAwwNICAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T07:55:09.548Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminController.cs",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Controllers\\AdminController.cs",
+              "ViewState": "AgIAAOIAAAAAAAAAAIAwwPgAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T07:23:55.301Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\MonitorSupervsior\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\MonitorSupervsior\\Dashboard.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\MonitorSupervsior\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\MonitorSupervsior\\Dashboard.cshtml",
+              "ViewState": "AgIAAEoCAAAAAAAAAAAvwGECAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-09T04:59:27.625Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ModuleController.cs",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\ModuleController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ModuleController.cs",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\ModuleController.cs",
+              "RelativeToolTip": "Controllers\\ModuleController.cs",
+              "ViewState": "AgIAAAMBAAAAAAAAAAApwBcBAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T07:36:50.691Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "CreateForm.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\ManageForm\\CreateForm.cshtml",
+              "RelativeDocumentMoniker": "Views\\ManageForm\\CreateForm.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\ManageForm\\CreateForm.cshtml",
+              "RelativeToolTip": "Views\\ManageForm\\CreateForm.cshtml",
+              "ViewState": "AgIAAOcAAAAAAAAAAAAvwOwAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-09T04:59:53.808Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AssessmentPageViewModel.cs",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Models\\AssessmentPageViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\AssessmentPageViewModel.cs",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Models\\AssessmentPageViewModel.cs",
+              "RelativeToolTip": "Models\\AssessmentPageViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T07:22:35.205Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAACwBAAAAAAAAAIAwwDgBAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-09T07:22:23.843Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "OperationController.cs",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\OperationController.cs",
+              "RelativeDocumentMoniker": "Controllers\\OperationController.cs",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\OperationController.cs",
+              "RelativeToolTip": "Controllers\\OperationController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE0AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T06:42:50.378Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "HRController.cs",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\HRController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HRController.cs",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Controllers\\HRController.cs",
+              "RelativeToolTip": "Controllers\\HRController.cs",
+              "ViewState": "AgIAAP8AAAAAAAAAAAAewGcAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T06:25:54.621Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "EditForm.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\ManageForm\\EditForm.cshtml",
+              "RelativeDocumentMoniker": "Views\\ManageForm\\EditForm.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\ManageForm\\EditForm.cshtml",
+              "RelativeToolTip": "Views\\ManageForm\\EditForm.cshtml",
+              "ViewState": "AgIAAF8GAAAAAAAAAAAIwGsGAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-29T08:33:28.759Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "UploadAPR.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Operation\\UploadAPR.cshtml",
+              "RelativeDocumentMoniker": "Views\\Operation\\UploadAPR.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\Operation\\UploadAPR.cshtml",
+              "RelativeToolTip": "Views\\Operation\\UploadAPR.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABMAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-09T06:42:24.031Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\HR\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\HR\\Dashboard.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\HR\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\HR\\Dashboard.cshtml",
+              "ViewState": "AgIAAPQAAAAAAAAAAAAvwAcBAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-09T06:24:38.961Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "FormBuilder.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\ManageForm\\FormBuilder.cshtml",
+              "RelativeDocumentMoniker": "Views\\ManageForm\\FormBuilder.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\ManageForm\\FormBuilder.cshtml",
+              "RelativeToolTip": "Views\\ManageForm\\FormBuilder.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-09T04:59:44.218Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ViewForm.cshtml",
+              "DocumentMoniker": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\ManageForm\\ViewForm.cshtml",
+              "RelativeDocumentMoniker": "Views\\ManageForm\\ViewForm.cshtml",
+              "ToolTip": "D:\\QMS DEVELOPMENT MVC UAT AND DEV CODE\\UAT\\QMS_FINAL_REPO\\Views\\ManageForm\\ViewForm.cshtml",
+              "RelativeToolTip": "Views\\ManageForm\\ViewForm.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACEAAABjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-29T08:33:18.198Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

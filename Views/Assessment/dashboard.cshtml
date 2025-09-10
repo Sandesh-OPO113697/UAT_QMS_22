@@ -49,6 +49,40 @@
          background-color: #4e73df;
          border: none;
      }
+    /**/
+     .question-item {
+         margin-bottom: 30px; /* ⬅ bigger space between each question */
+         padding: 12px;
+         border: 1px solid #ddd;
+         border-radius: 6px;
+         background-color: #f9f9f9;
+         color: black; /* all text black */
+     }
+
+         /* Correct answer highlight (bold only) */
+         .question-item .correct {
+             font-weight: bold;
+         }
+
+         /* Buttons */
+         .question-item button {
+             border: none;
+             border-radius: 4px;
+             padding: 6px 12px;
+             font-size: 14px;
+             cursor: pointer;
+             margin-right: 6px; /* space between buttons */
+         }
+
+             .question-item button.edit-btn {
+                 background-color: #4CAF50;
+                 color: white;
+             }
+
+             .question-item button.delete-btn {
+                 background-color: #ff4d4d;
+                 color: white;
+             }
 </style>
 
 
@@ -145,15 +179,15 @@
         <!-- Right Column: Added Questions -->
         <div class="col-md-6 scroll-section">
             <h3>Added Questions</h3>
-            <div style="color:white" id="questionList"></div>
+            <div style="color:black" id="questionList"></div>
 
             <!-- Expiry Selection -->
            
 
             <br />
             <button id="createAssessmentBtn" class="btn" style="    background-color: #1f2233;
-    border: solid 1px white;" onclick="submitToServer()" disabled>
-                Create Assessment
+    border: solid 1px black;" onclick="submitToServer()" disabled>
+                Save and enroll
             </button>
         </div>
     </div>

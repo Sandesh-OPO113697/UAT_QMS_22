@@ -2,6 +2,137 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<textarea id="notepad" name="noteContent"
-          style="width: 100%; height: 900px; font-family: Consolas, monospace; font-size: 16px; padding: 10px; line-height: 1.5; white-space: pre-wrap; resize: both;"></textarea>
+<h2>Notepad</h2>
+
+<label>Sheet Name:</label>
+<input type="text" id="sheetName" placeholder="Enter sheet name" style="width: 300px;" />
 <br />
+<br />
+
+<textarea id="notepad"
+          style="width: 100%; height: 400px; font-family: Consolas, monospace; font-size: 16px; padding: 10px; line-height: 1.5; white-space: pre-wrap; resize: both;">
+</textarea>
+<br />
+
+<button id="btnSave">💾 Save</button>
+<button id="btnNew">📝 New Sheet</button>
+<button id="btnDeleteCurrent">🗑 Delete Current Sheet</button>
+
+<h3>Sheets</h3>
+<select id="sheetSelector" style="width: 300px;">
+    <option value="">-- Select a sheet --</option>
+</select>
+
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    let currentIndex = null;
+
+    function loadSheets() {
+        let notes = JSON.parse(localStorage.getItem("notes") || "[]");
+        let selector = document.getElementById("sheetSelector");
+        selector.innerHTML = '<option value="">-- Select a sheet --</option>';
+
+        notes.forEach((note, index) => {
+            let opt = document.createElement("option");
+            opt.value = index;
+            opt.text = note.name;
+            selector.appendChild(opt);
+        });
+    }
+
+    // Save sheet
+    document.getElementById("btnSave").addEventListener("click", () => {
+        let name = document.getElementById("sheetName").value.trim();
+        let content = document.getElementById("notepad").value.trim();
+
+        if (!name) {
+            Swal.fire("Oops!", "Please enter a sheet name!", "warning");
+            return;
+        }
+        if (!content) {
+            Swal.fire("Oops!", "Sheet is empty!", "warning");
+            return;
+        }
+
+        let notes = JSON.parse(localStorage.getItem("notes") || "[]");
+
+        if (currentIndex !== null) {
+            notes[currentIndex] = { name, content }; // update
+        } else {
+            notes.push({ name, content });
+            currentIndex = notes.length - 1;
+        }
+
+        localStorage.setItem("notes", JSON.stringify(notes));
+        loadSheets();
+        document.getElementById("sheetSelector").value = currentIndex;
+
+        Swal.fire("Saved!", "Your sheet has been saved successfully ✅", "success");
+    });
+
+    // New sheet
+    document.getElementById("btnNew").addEventListener("click", () => {
+        document.getElementById("sheetName").value = "";
+        document.getElementById("notepad").value = "";
+        currentIndex = null;
+        document.getElementById("sheetSelector").value = "";
+
+        Swal.fire("New Sheet", "You can start writing a new sheet 📝", "info");
+    });
+
+    // Delete current sheet
+    document.getElementById("btnDeleteCurrent").addEventListener("click", () => {
+        if (currentIndex === null) {
+            Swal.fire("No Sheet Open", "Please select a sheet to delete!", "error");
+            return;
+        }
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "This sheet will be deleted permanently!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#3085d6",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                let notes = JSON.parse(localStorage.getItem("notes") || "[]");
+                notes.splice(currentIndex, 1);
+                localStorage.setItem("notes", JSON.stringify(notes));
+
+                document.getElementById("sheetName").value = "";
+                document.getElementById("notepad").value = "";
+                currentIndex = null;
+
+                loadSheets();
+                document.getElementById("sheetSelector").value = "";
+
+                Swal.fire("Deleted!", "Your sheet has been deleted 🗑", "success");
+            }
+        });
+    });
+
+    // Open sheet
+    document.getElementById("sheetSelector").addEventListener("change", (e) => {
+        let index = e.target.value;
+        if (index === "") {
+            document.getElementById("sheetName").value = "";
+            document.getElementById("notepad").value = "";
+            currentIndex = null;
+            return;
+        }
+
+        let notes = JSON.parse(localStorage.getItem("notes") || "[]");
+        let note = notes[index];
+        document.getElementById("sheetName").value = note.name;
+        document.getElementById("notepad").value = note.content;
+        currentIndex = parseInt(index);
+
+        Swal.fire("Opened!", `Sheet "${note.name}" is now open ✏️`, "info");
+    });
+
+    loadSheets();
+</script>

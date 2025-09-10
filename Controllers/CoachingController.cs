@@ -181,6 +181,16 @@ namespace QMS.Controllers
 
             return Json(new { agentTlList = list });
         }
+
+
+        public async Task<IActionResult> getQaManagertAnTlListListAccount([FromBody] Process_SUbProcess id)
+        {
+            List<object> list = await dl_coching.GetQaManagerAndteamLeaderListAccount(id.ProcessID, id.SUBProcessID);
+
+            return Json(new { agentTlList = list });
+        }
+
+
         public async Task<IActionResult> getTlAndAgentList([FromBody] Process_SUbProcess id)
         {
             List<object> list = await dl_coching.GetTLAndAgentList(id.ProcessID, id.SUBProcessID);

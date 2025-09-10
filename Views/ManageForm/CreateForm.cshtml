@@ -182,7 +182,7 @@
             <!-- Parameters -->
             <div class="col-md-3">
                 <div class="form-group mb-3">
-                    <label for="Sub_Section_Parameters">Parameters</label><span style="color:red">*</span>
+                    <label for="Sub_Section_Parameters">Level 1</label><span style="color:red">*</span>
                     <input type="text" id="Sub_Section_Parameters" class="form-control">
                 </div>
             </div>
@@ -190,7 +190,7 @@
             <!-- Sub Parameters -->
             <div class="col-md-3">
                 <div class="form-group mb-3">
-                    <label for="Sub_Section_SubParameters">Sub Parameters</label><span style="color:red">*</span>
+                    <label for="Sub_Section_SubParameters">Level 2</label><span style="color:red">*</span>
                     <input type="text" id="Sub_Section_SubParameters" class="form-control">
                 </div>
             </div>
@@ -248,7 +248,7 @@
             </div>
 
             <!-- Level -->
-            <div class="col-md-3">
+            <div class="col-md-3" style="display:none">
                 <div class="form-group mb-3">
                     <label for="LevelDropdown">Level</label><span style="color:red">*</span>
                     <select id="LevelDropdown" class="custom-select">
@@ -1336,7 +1336,7 @@
             return;
         }
 
-        if (category === "" || parameters === "" || sectionValue === "" || selectedRatings.length === 0 || scorable === "" || score === "" || levelValue === "" || fatalText === "") {
+        if (category === "" || parameters === "" || sectionValue === "" || selectedRatings.length === 0 || scorable === "" || score === ""  || fatalText === "") {
             alert("Please fill all fields before adding.");
             return;
         }

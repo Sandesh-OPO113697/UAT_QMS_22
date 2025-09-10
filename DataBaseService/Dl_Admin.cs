@@ -77,7 +77,7 @@ namespace QMS.DataBaseService
 
             //return dataTable;
 
-            string query = "usp_QADASH";
+            string query = "GetMonitoringSummary";
             var dataTable = new DataTable();
 
             using (var connection = new SqlConnection(UserInfo.Dnycon))
@@ -90,7 +90,7 @@ namespace QMS.DataBaseService
                     command.Parameters.AddWithValue("@ViewType", id.Filter ?? (object)DBNull.Value);
                     command.Parameters.AddWithValue("@ProgramID", id.Program ?? (object)DBNull.Value);
                     command.Parameters.AddWithValue("@SubProgramID", id.SubProgram ?? (object)DBNull.Value);
-                    command.Parameters.AddWithValue("@Username", UserInfo.UserName);
+                   //command.Parameters.AddWithValue("@Username", UserInfo.UserName);
 
                     using (var reader = await command.ExecuteReaderAsync())
                     {
