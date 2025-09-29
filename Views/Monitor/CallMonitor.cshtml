@@ -2413,7 +2413,7 @@
             var rowIndex = $(this).data("index");
             var scoreCell = $(this).closest("tr").find(".score-col");
 
-            if (["Yes", "Met", "Partially Met", "Meeting_expectations", "exceeding expectations"].includes(selectedValue)) {
+            if (["Yes", "Met", "Partially Met", "Meeting_expectations","NA" ,  "exceeding expectations"].includes(selectedValue)) {
                 scoreCell.text(data[rowIndex].score);
             } else {
                 scoreCell.text(0);

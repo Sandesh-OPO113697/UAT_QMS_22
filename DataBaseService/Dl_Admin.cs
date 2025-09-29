@@ -1590,12 +1590,12 @@ namespace QMS.DataBaseService
                             {
 
                                 string USerName    = worksheet.Cells[row, 1].Value?.ToString()?.Trim();
-                                string Password    = worksheet.Cells[row, 2].Value?.ToString()?.Trim()?.ToUpper();
-                                string Role        = worksheet.Cells[row, 3].Value?.ToString()?.Trim()?.ToUpper();
-                                string USerID      = worksheet.Cells[row, 4].Value?.ToString()?.Trim()?.ToUpper();
-                                string Name        = worksheet.Cells[row, 5].Value?.ToString()?.Trim()?.ToUpper();
-                                string PhoneNumber = worksheet.Cells[row, 6].Value?.ToString()?.Trim()?.ToUpper();
-                                string email       = worksheet.Cells[row, 7].Value?.ToString()?.Trim()?.ToUpper();
+                                string Password    = worksheet.Cells[row, 2].Value?.ToString()?.Trim();
+                                string Role        = worksheet.Cells[row, 3].Value?.ToString()?.Trim();
+                                string USerID      = worksheet.Cells[row, 4].Value?.ToString()?.Trim();
+                                string Name        = worksheet.Cells[row, 5].Value?.ToString()?.Trim();
+                                string PhoneNumber = worksheet.Cells[row, 6].Value?.ToString()?.Trim();
+                                string email       = worksheet.Cells[row, 7].Value?.ToString()?.Trim();
 
                                 string UserNameENC = await _enc.EncryptAsync(User + "_" + USerID);
                                 string NameENC     = await _enc.EncryptAsync(User + "_" + Name);
@@ -1649,7 +1649,7 @@ namespace QMS.DataBaseService
                                 IRow currentRow = sheet.GetRow(row);
 
                                 string USerName = currentRow.GetCell(0)?.ToString()?.Trim();
-                                string Password = currentRow.GetCell(1)?.ToString()?.Trim()?.ToUpper();
+                                string Password = currentRow.GetCell(1)?.ToString()?.Trim();
                                 string Role = currentRow.GetCell(2)?.ToString()?.Trim();
                                 string USerID = currentRow.GetCell(3)?.ToString()?.Trim();
 

@@ -241,9 +241,10 @@
             <table id="updateTable" class="table table-bordered">
                 <thead>
                     <tr>
-                        <th>Agent ID</th>
+                        <th>Updated ID</th>
                         <th>Subject</th>
-                        <th>Created BY</th>
+                        <th>Raised on</th>
+                        <th>Pending Acknowledge</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -255,6 +256,7 @@
                                 <td>@item.UserCode</td>
                                 <td>@item.Subject</td>
                                 <td>@item.createdby</td>
+                                <td>0</td>
                             </tr>
                         }
                     }
@@ -276,9 +278,10 @@
             <table id="assessmentTable" class="table table-bordered">
                 <thead>
                     <tr>
-                        <th>Test Name</th>
-                        <th>Test Category</th>
-                        <th>Date</th>
+                        <th>Assessment ID</th>
+                        <th>Subject</th>
+                        <th>Raised on</th>
+                        <th>Pending for completion</th>
                         <th>View</th>
                     </tr>
                 </thead>
@@ -304,6 +307,7 @@
                                 <td>@item.TestName</td>
                                 <td>@item.TestCategory</td>
                                 <td>@item.CreatedDate</td>
+                                <td>0</td>
                                 <td>
                                     <a href="/QAManager/AttempAssesment?TestID=@item.TestID" class="btn btn-primary btn-sm">View</a>
                                 </td>

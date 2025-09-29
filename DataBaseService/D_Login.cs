@@ -536,6 +536,7 @@ namespace QMS.DataBaseService
                         string decryptedIsActive = dt.Rows[0]["isactive"].ToString();
                         string decryptedLocationId = dt.Rows[0]["Location"].ToString();
                         string decryptedAccountId = dt.Rows[0]["Account_id"].ToString();
+                        string decryptedusernamename = dt.Rows[0]["Username"].ToString();
 
                         _userInfoManager.UserType = decryptedUserType;
                         _userInfoManager.UserName = decryptedName;
@@ -543,6 +544,8 @@ namespace QMS.DataBaseService
                         _userInfoManager.LocationID = dt.Rows[0]["Location"].ToString();
                         _userInfoManager.AccountID = dt.Rows[0]["Account_id"].ToString();
                         reset = dt.Rows[0]["flag"].ToString();
+                        _userInfoManager.name = await _enc.DecryptAsync(dt.Rows[0]["Username"].ToString()); ;
+
                         //string token = JWTHelper.CreateJWTToken(UserID, UserInfo.UserType);
                         //if (token != null)
                         //{

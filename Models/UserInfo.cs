@@ -20,6 +20,9 @@
         private static ISession Session => _contextAccessor.HttpContext.Session;
 
         public static string UserID => Session.GetString("UserID");
+
+        public static string name  => Session.GetString("name");
+
         public static string UserType => Session.GetString("UserTypeDesignation");
         public static string UserName => Session.GetString("UserName");
         public static string IsActive => Session.GetString("IsActive");

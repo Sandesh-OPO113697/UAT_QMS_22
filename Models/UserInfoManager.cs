@@ -17,6 +17,12 @@
             set => Session.SetString("UserID", value);
         }
 
+        public string name
+        {
+            get => Session.GetString("name");
+            set => Session.SetString("name", value);
+        }
+
         public string UserType
         {
             get => Session.GetString("UserTypeDesignation");

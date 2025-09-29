@@ -999,6 +999,8 @@ namespace QMS.DataBaseService
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.CommandTimeout = 0;
                         cmd.Parameters.AddWithValue("@Operation", "getPredictive_Analysis");
+                        //cmd.Parameters.AddWithValue("@processID", processId);
+                       // cmd.Parameters.AddWithValue("@SubprocessID", subProcessId);
                         SqlDataAdapter adpt = new SqlDataAdapter(cmd);
                         await Task.Run(() => adpt.Fill(dt));
                     }
