@@ -524,7 +524,7 @@ namespace QMS.DataBaseService
             try
             {
                 var emailMessage = new MimeMessage();
-                emailMessage.From.Add(new MailboxAddress("QMS_EMAIL", mailFrom));
+                emailMessage.From.Add(new MailboxAddress("Evoq", mailFrom));
 
                 // Add recipient
                 emailMessage.To.Add(new MailboxAddress("", recipientEmails));
@@ -613,7 +613,7 @@ namespace QMS.DataBaseService
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.CommandTimeout = 0;
-                        cmd.Parameters.AddWithValue("@Mode", "GetMotiroedSectionGriedCalibration");
+                        cmd.Parameters.AddWithValue("@Mode", "GetMotiroedSectionGriedCalibration_New");
                         cmd.Parameters.AddWithValue("@processID", processID);
                         cmd.Parameters.AddWithValue("@SubprocessID", SubprocessID);
                         cmd.Parameters.AddWithValue("@TransactionID", TransactionID);
@@ -1168,7 +1168,7 @@ namespace QMS.DataBaseService
                 {
                     await conn.OpenAsync();
 
-                    using (SqlCommand cmd = new SqlCommand("GetCalibrationDetailsByUser", conn))
+                    using (SqlCommand cmd = new SqlCommand("GetCalibrationDetailsByUser_New_withSubPara", conn))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
                         cmd.CommandTimeout = 0;

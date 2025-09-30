@@ -66,14 +66,14 @@
             </div>
             <div class="row">
                 <input type="hidden" name="transactionnConniD" id="transactionnConniD" />
-              @*   <div class="form-group col-md-6">
+                @*   <div class="form-group col-md-6">
                     <label for="TransactionID">Select Transaction</label> <span style="color:red">*</span>
                     <select id="TransactionID" class="form-control" onchange="GetSectionGrid(this.value)">
                         <option value="">Select Transaction</option>
-                       
+
                     </select>
                 </div> *@
-@* 
+                @* 
                 <div class="form-group col-md-6">
                     <label for="Participants">Select Participants</label> <span style="color:red">*</span>
                     <select name="Participants" id="Participants" class="custom-select" style="color: white;" onchange="GetSectionGried()" multiple>
@@ -84,7 +84,7 @@
                 <div class="form-group col-md-6">
                     <label for="Participants">Select Participants</label> <span style="color:red">*</span>
 
-                
+
                     <div id="dropdown-container" style="position: relative;background-color:#181d2d;
 ">
                         <div id="dropdown-button"
@@ -95,11 +95,10 @@
 
                         <div id="checkbox-list"
                              style="display: none; position: absolute; z-index: 10; background: #191a26; border: 1px solid #ccc; max-height: 150px; overflow-y: auto; width: 100%;">
-                           
                         </div>
                     </div>
 
- 
+
                     <input type="hidden" name="Participants" id="Participants" />
                 </div>
             </div>
@@ -222,7 +221,7 @@
                     </div>
                 </td>
                     <td>${start + index + 1}</td>
-             
+
                     <td>${item.agentId}</td>
                     <td>${item.fromDate}</td>
                     <td>${item.toDate}</td>
@@ -316,7 +315,7 @@
            //     }
            // });
            var program = $("#SUBProgramID option:selected").text();
-          
+
 
               $.ajax({
         type: "POST",
@@ -337,7 +336,7 @@
             console.error("Error occurred: " + error);
         }
     });
-              
+
 
        }
 
@@ -357,10 +356,10 @@
             var score = $row.find("td:eq(6)").text()?.trim() || "";
             var comments = $row.find("input[type='text']").val()?.trim() || "";
             var fatal = $row.find(".fatal-select option:selected").text().trim();
-
+             var $commentsInput = $row.find(".Comments_Section");
                 var transactionDropdown = $("#transactionnConniD").val();
-              
-    
+
+         var comments = $commentsInput.val().trim();
     console.log("Selected Text as String:", transactionDropdown);
 
             if (category === "" && level === "" && sectionName === "") {
@@ -399,6 +398,18 @@
             }
 
 
+              if (qaRating === "Not met") {
+                if (comments === "")
+                {
+                         isValid = false;
+                        $commentsInput.addClass("border border-danger");
+                    } else {
+                            isValid = true;
+                        $commentsInput.removeClass("border border-danger");
+                    }
+            }
+
+
             gridData.push({
                 category: category,
                 level: level,
@@ -433,7 +444,7 @@
             var SubProgram = document.getElementById("SUBProgramID").value;
 
                    var transactionID = $("#transactionnConniD").val();
-               
+
                var programId = document.getElementById("ProgramID").value;
                    var CalibratedComment = document.getElementById("Master_Comments").value;
                let selectedParticipants = $('#checkbox-list input[type="checkbox"]:checked')
@@ -476,7 +487,8 @@
             contentType: "application/json",
             data: JSON.stringify(sectionAuditData),
             success: function (
-            ) { alter("Submite Calibration");
+            ) { alert("Submite Calibration");
+                
             }
         });
         clearFeilds();
@@ -489,80 +501,7 @@
                            $('#MasterCalibrator').hide();
                           location.reload();
     }
-    //      function populateGrid(data) {
-    //     var tableBody = $("#sectionGrid tbody");
-    //     tableBody.empty();
-    //     console.log("Section DATA");
-    //     console.log(JSON.stringify(data));
 
-    //     if (data.length === 0) {
-    //         tableBody.append("<tr><td colspan='10' class='text-center'>No records found</td></tr>");
-    //         return;
-    //     }
-
-    //     $.each(data, function (index, item) {
-    //         // Prepare rating dropdown from item.ratingid (comma-separated string)
-    //         var ratingOptions = `<option value="">Select Rating</option>`;
-    //         var ratings = item.ratingid.split(",").map(r => r.trim());
-
-    //         $.each(ratings, function (_, rating) {
-    //             ratingOptions += `<option value="${rating}">${rating}</option>`;
-    //         });
-
-    //         // Prepare Fatal dropdown based on fatal value
-    //         var isFatalYes = item.fatal.toLowerCase() === "yes";
-    //         var fatalDropdown = `<select class="fatal-select form-control" data-index="${index}" ${!isFatalYes ? 'disabled' : ''}>
-    //                                 <option value="">Select Fatal</option>
-    //                                 <option value="Yes" ${!isFatalYes ? '' : ''}>Yes</option>
-    //                                 <option value="No" ${!isFatalYes ? 'selected' : ''}>No</option>
-    //                              </select>`;
-
-    //         var row = `<tr>
-    //             <td>${item.category}</td>
-    //             <td>${item.parameters}</td>
-    //             <td>${item.sub_Parameters}</td>
-    //             <td>${item.sectionId || '-'}</td>
-    //             <td>
-    //                 <select class="qa-rating form-control" data-index="${index}">
-    //                     ${ratingOptions}
-    //                 </select>
-    //             </td>
-    //             <td>${item.scorable}</td>
-    //             <td class="score-col">${item.score}</td>
-    //             <td><input type="text" class="form-control" placeholder="Enter Comments Section"></td>
-    //             <td>${item.level}</td>
-    //             <td>${fatalDropdown}</td>
-    //         </tr>`;
-
-    //         tableBody.append(row);
-    //     });
-
-    //     var footerRow = `<tr>
-    //         <td colspan="6" class="text-right font-weight-bold">CQ Scores:</td>
-    //         <td id="totalScore" class="font-weight-bold">0</td>
-    //     </tr>`;
-    //     tableBody.append(footerRow);
-
-    //     // Score calculation binding
-    //     $(".fatal-select").on("change", function () {
-    //         calculateTotalScore();
-    //     });
-
-    //     $(".qa-rating").on("change", function () {
-    //         var selectedValue = $(this).val();
-    //         var rowIndex = $(this).data("index");
-    //         var scoreCell = $(this).closest("tr").find(".score-col");
-
-    //         if (["Yes", "Met", "Partially Met", "Meeting_expectations", "exceeding expectations"].includes(selectedValue)) {
-    //             scoreCell.text(data[rowIndex].score);
-    //         } else {
-    //             scoreCell.text(0);
-    //         }
-    //         calculateTotalScore();
-    //     });
-
-    //     calculateTotalScore();
-    // }
 
 
       function populateGrid(data) {
@@ -605,7 +544,7 @@
                 </td>
                 <td>${item.scorable}</td>
                 <td class="score-col">${item.score}</td>
-                <td><input type="text" class="form-control" placeholder="Enter Comments Section"></td>
+                <td><input type="text" class="form-control Comments_Section "  id="Comments_Section" placeholder="Enter Comments Section"></td>
                 <td>${item.level}</td>
                 <td>${fatalDropdown}</td>
             </tr>`;
@@ -627,7 +566,7 @@
             var rowIndex = $(this).data("index");
             var scoreCell = $(this).closest("tr").find(".score-col");
 
-            if (["Yes", "Met", "Partially Met", "Meeting_expectations", "exceeding expectations"].includes(selectedValue)) {
+            if (["Yes", "Met", "Partially Met","NA" ,  "Meeting_expectations", "exceeding expectations"].includes(selectedValue)) {
                 scoreCell.text(data[rowIndex].score);
             } else {
                 scoreCell.text(0);
@@ -636,7 +575,7 @@
         });
 
         calculateTotalScore();
-        
+
         $("#SectionGried").show();
         $("#MasterCalibrator").show();
     }
@@ -662,15 +601,15 @@
         $("#totalScore").text(isFatal ? "0" : total);
     }
 
-     function GetSectionGrid(el, connId) 
-       { 
+     function GetSectionGrid(el, connId)
+       {
             document.querySelectorAll(".play-audio").forEach(icon => {
         icon.style.color = "gray";
     });
 
     $("#transactionnConniD").val(connId);
     el.style.setProperty("color", "#03FD03", "important");
-           
+
            var selectedValue = document.getElementById("SUBProgramID").value;
             $.ajax({
                 type: "POST",
@@ -682,7 +621,7 @@
                   console.log(JSON.stringify(response));
                       populateGrid(response.sectionGrid);
 
-                           
+
 
                 },
                 error: function (xhr, status, error) {

@@ -128,6 +128,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://unpkg.com/docx-preview"></script>
 
 <script>
     $(document).ready(function () {
@@ -250,9 +251,40 @@
                 </div>`;
         } else if (fileExtension === "pdf") {
             html = `<iframe src="${URL.createObjectURL(file)}" width="100%" height="500px" style="border: 1px solid #ccc; border-radius: 6px;"></iframe>`;
-        } else {
-            html = `<p style="color: red;">Cannot preview this file type: ${fileExtension}</p>`;
-        }
+        }else if (["png", "jpg", "jpeg", "gif", "bmp", "webp"].includes(fileExtension)) {
+        // Image Preview
+        html = `<img src="${URL.createObjectURL(file)}" style="max-width:100%; max-height:500px; border-radius:6px; border:1px solid #ddd;" />`;
+    }
+       else if (fileExtension === "docx") {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            const container = document.createElement("div");
+            container.style.maxHeight = "500px";
+            container.style.overflow = "auto";
+            container.style.background = "#fff";
+            container.style.padding = "10px";
+            container.style.border = "1px solid #ddd";
+
+            $('#mailModalAttachment').html(container);
+
+            // Render docx into HTML
+            docx.renderAsync(event.target.result, container, null, {
+                ignoreFonts: true,
+                experimental: true
+            });
+        };
+        reader.readAsArrayBuffer(file);
+    }
+
+    else if (["txt", "json", "log", "xml"].includes(fileExtension)) {
+        // Text-based files
+        html = `<pre style="max-height:500px; overflow:auto; background:#f9f9f9; padding:10px; border-radius:6px; border:1px solid #ddd;">${e.target.result}</pre>`;
+    }
+    else {
+        // Fallback download link
+        html = `<p style="color:red;">Preview not available for .${fileExtension}. <a href="${URL.createObjectURL(file)}" download="${file.name}">Download File</a></p>`;
+    }
+
 
         $('#mailModalAttachment').html(html);
           $('#mailModal').fadeIn();
@@ -316,6 +348,11 @@
 
 
     });
+    });
+
+
+        $("#closeMailModal").click(function () {
+        $("#mailModal").fadeOut();
     });
 
     function onSubProgramChange() {

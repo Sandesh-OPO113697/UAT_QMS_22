@@ -74,7 +74,10 @@ namespace QMS.Controllers
         [HttpPost]
         public async Task< IActionResult> SubmiteCalibration([FromBody] CalibratorModel model)
         {
-             await dl_qcouch.SubmiteCalibrationDetails(model.ProgramId , model.SubProgram , model.transactionID , model.CalibratedComment ,  model.SelectedParticipants);
+         
+            string party = model.SelectedParticipants?.Replace("on,", "");
+
+            await dl_qcouch.SubmiteCalibrationDetails(model.ProgramId , model.SubProgram , model.transactionID , model.CalibratedComment , party);
             return Ok(new { message = "Data received successfully" });
         }
 

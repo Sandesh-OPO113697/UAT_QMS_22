@@ -74,7 +74,7 @@
     <table>
         <thead>
             <tr>
-                <th colspan="3"></th>
+                <th colspan="5"></th>
                 @foreach (var participant in Model.FirstOrDefault()?.ParticipantData.Keys)
                 {
                     var colspan = participant == "Master" ? 4 : 5;
@@ -85,6 +85,8 @@
                 <th>Category</th>
                 <th>Level</th>
                 <th>Section Name</th>
+                <th>Parameters</th>
+                <th>Subparameters</th>
                 @foreach (var participant in Model.FirstOrDefault()?.ParticipantData.Keys)
                 {
                     <th>QA Rating</th>
@@ -105,6 +107,8 @@
                     <td>@row.Category</td>
                     <td>@row.Level</td>
                     <td>@row.SectionName</td>
+                    <td>@row.parameters</td>
+                    <td>@row.subparameters</td>
                     @foreach (var participant in row.ParticipantData)
                     {
                         <td>@participant.Value.QA_rating</td>
@@ -121,7 +125,7 @@
         </tbody>
         <tfoot>
             <tr>
-                <td colspan="3"></td>
+                <td colspan="5"></td>
                 @foreach (var participantKey in Model.FirstOrDefault()?.ParticipantData.Keys)
                 {
                     try
@@ -153,7 +157,7 @@
                 }
             </tr>
             <tr>
-                <td colspan="3"></td>
+                <td colspan="5"></td>
                 @foreach (var participantKey in Model.FirstOrDefault()?.ParticipantData.Keys)
                 {
                     <td></td>

@@ -3,30 +3,6 @@
 }
 
 @model  List<MonitoredSectionGridModel>
-@* <div class="card shadow mb-4" id="SectionGried" style="display:none">
-    <div class="card-header">
-        <strong class="card-title"> Section</strong>
-    </div>
-    <div class="card-body">
-        <table id="sectionGrid" class="table table-bordered">
-            <thead>
-                <tr>
-                    <th>Category</th>
-                    <th>Level</th>
-                    <th>Section Name</th>
-                    <th>QA Rating</th>
-                    <th>Scorable</th>
-                    <th>Weightage</th>
-                    <th>Comments Section</th>
-                    <th>Fatal</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
-    </div>
-</div>
- *@
 <div class="col-md-12">
 
     <div id="recordingContainer"></div>
@@ -74,7 +50,7 @@
                                     @foreach (var rating in ratings)
                                     {
                                         var trimmedRating = rating.Trim();
-                                        <option value="@trimmedRating" selected="@(trimmedRating == item.QA_rating ? "selected" : null)">
+                                        <option value="@trimmedRating">
                                             @trimmedRating
                                         </option>
                                     }
@@ -83,24 +59,24 @@
 
 
                             <td class="scorable">@item.Scorable</td>
-                            <td class="score-col" data-original-score="@item.Weightage">@item.Weightage</td>
+                            <td class="score-col" data-score="@item.Weightage">@item.Weightage</td>
 
 
                             <td>
-                                <input type="text" class="form-control Comments_Section" id="Comments_Section" placeholder="Enter Comments Section" value="@item.Commentssection" />
+                                <input type="text" class="form-control Comments_Section" id="Comments_Section" placeholder="Enter Comments Section" />
                             </td>
                             <td>@item.level</td>
                             <td>
-                                <select class="fatal-select form-control" @(item.Fatal?.Trim() == "No" ? "disabled" : "")>
+                                <select class="fatal-select form-control" @(item.Fatal?.Trim() == "NO" ? "disabled" : "")>
                                     <option value="">Select Fatal</option>
-                                    <option value="Yes" selected="@(item.Fatal?.Trim() == "Yes" ? "selected" : null)">Yes</option>
-                                    <option value="No" selected="@(item.Fatal?.Trim() == "No" ? "selected" : null)">No</option>
+                                    <option value="Yes" >Yes</option>
+                                    <option value="No" selected="@(item.Fatal?.Trim() == "NO" ? "selected" : null)">No</option>
                                 </select>
                             </td>
                         </tr>
                     }
 
-                    <!-- Footer Row -->
+               
                     <tr>
                         <td colspan="5" class="text-right font-weight-bold">CQ Scores:</td>
                         <td id="totalScore" class="font-weight-bold">0</td>
@@ -153,6 +129,7 @@
 
         GetSectionGrid(process, subProcess);
 
+            
          $.ajax({
             type: "POST",
             data: JSON.stringify({ id: '@ViewBag.TransactionID' }),
@@ -214,6 +191,8 @@
                 console.error("Error occurred: " + error);
             }
         });
+
+     
     });
 
 
@@ -236,7 +215,7 @@
             var $qaRatingSelect = $row.find(".qa-rating");
             var qaRatingValue = $qaRatingSelect.val();
             var qaRatingText = $qaRatingSelect.find("option:selected").text();
-
+             var qaRating = $row.find(".qa-rating option:selected").text().trim();
             var scorable = $row.find("td:eq(5)").text().trim();
             var score = $row.find("td:eq(6)").text().trim();
 
@@ -249,22 +228,47 @@
             var fatalValue = $fatalSelect.val();
             var fatalText = $fatalSelect.find("option:selected").text();
 
-            // Validation
+              
             if (qaRatingValue === "") {
                 isValid = false;
+               
                 $qaRatingSelect.addClass("border border-danger");
             } else {
+                 
                 $qaRatingSelect.removeClass("border border-danger");
             }
 
-            if (comments === "") {
+          
+
+
+
+            if (fatalText === "" || fatalText==="Select Fatal") {
                 isValid = false;
-                $commentsInput.addClass("border border-danger");
+                $row.find(".fatal-select").addClass("border border-danger");
+               
             } else {
-                $commentsInput.removeClass("border border-danger");
+                $row.find(".fatal-select").removeClass("border border-danger");
+               
             }
 
-            // Push to gridData
+          
+
+
+          
+              if (qaRating === "Not met") {
+                if (comments === "")
+                {
+                         isValid = false;
+                      
+                        $commentsInput.addClass("border border-danger");
+                    } else {
+                           
+                        $commentsInput.removeClass("border border-danger");
+                    }
+            }
+
+
+           
             gridData.push({
                 category: category,
                 parameters: parameters,
@@ -286,27 +290,34 @@
 
         if (!isValid) {
             alert("Please select QA Rating and enter Comments in Section.");
-            return false;
+            return;
+            return null;
+        }
+        else{
+               return gridData;
         }
 
-        return gridData;
+     
     }
         function SubMiteSection()
         {
              let sectionAuditData = InsertSectionAudit();
-               console.log(JSON.stringify(sectionAuditData));
-               
-                     
+                           console.log(JSON.stringify("Section DATA--"+sectionAuditData));
+                           if (!sectionAuditData) {   
+        return; 
+    }
                   
                        
-
+             
               $.ajax({
                 url: "/Operation/InsertSectionAudit",
                 type: "POST",
                 contentType: "application/json",
                 data: JSON.stringify(sectionAuditData),
                 success: function (
-                ) {  alert("Submit Calibration");
+                ) {  
+                    alert("Submit Calibration");
+
                        
                 }
             });
@@ -340,7 +351,7 @@
                     </td>
                     <td>${item.scorable}</td>
                     <td class="score-col">${item.score}</td>
-                    <td><input type="text" class="form-control" id="Comments_Section" placeholder="Enter Comments Section"></td>
+                    <td><input type="text" class="form-control Comments_Section" id="Comments_Section" placeholder="Enter Comments Section"></td>
                     <td>
                         <select class="fatal-select form-control" data-index="${index}">
                             <option value="">Select Fatal</option>
@@ -358,32 +369,53 @@
                 <td id="totalScore" class="font-weight-bold">0</td>
             </tr>`;
             tableBody.append(footerRow);
-
+         
             $(".fatal-select").on("change", function () {
                 calculateTotalScore();
             });
 
-            $(".qa-rating").on("change", function () {
-                var selectedValue = $(this).val();
-                var rowIndex = $(this).data("index");
-                var scoreCell = $(this).closest("tr").find(".score-col");
+            // $(".qa-rating").on("change", function () {
+            //     var selectedValue = $(this).val();
+            //     var rowIndex = $(this).data("index");
+            //     var scoreCell = $(this).closest("tr").find(".score-col");
 
-                if (selectedValue === "Yes" || selectedValue ===  "Met" ||selectedValue === "Meeting_expectations"||selectedValue ===  "exceeding expectations" ||selectedValue === "Partially Met") {
-                    scoreCell.text(data[rowIndex].score);
-                } else {
-                    scoreCell.text(0);
-                }
-                calculateTotalScore();
-            });
+            //     if (selectedValue === "Yes" || selectedValue ===  "Met" || selectedValue ===  "NA" ||selectedValue === "Meeting_expectations"||selectedValue ===  "exceeding expectations" ||selectedValue === "Partially Met") {
+            //         scoreCell.text(data[rowIndex].score);
+            //     } else {
+            //         scoreCell.text(0);
+            //     }
+            //     calculateTotalScore();
+            // });
+
+
+                $(".qa-rating").on("change", function () {
+        var selectedValue = $(this).val();
+        var scoreCell = $(this).closest("tr").find(".score-col");
+        var originalScore = scoreCell.data("score"); // get stored score
+
+        if (["Yes", "Met", "Partially Met", "NA", "Meeting_expectations", "exceeding expectations"].includes(selectedValue)) {
+            scoreCell.text(originalScore);  // restore original value
+        } else {
+            scoreCell.text(0); // set to 0 if not matching
+        }
+
+        calculateTotalScore();
+    });
+
+
 
             calculateTotalScore();
         }
 
          function calculateTotalScore() {
+
+            
           let isFatal = false;
             let total = 0;
-            $("#sectionGrid tbody tr").each(function () {
-                var scorable = $(this).find("td:nth-child(5)").text().trim(); // 5th column (scorable)
+            $("#sectionGrid2 tbody tr").each(function () {
+
+           
+                var scorable = $(this).find("td:nth-child(6)").text().trim(); 
                 var score = parseInt($(this).find(".score-col").text()) || 0;
                  var fatalValue = $(this).find(".fatal-select").val();
 
@@ -396,6 +428,8 @@
             });
             $("#totalScore").text(isFatal ? "0" : total);
         }
+
+        
           function GetSectionGrid(program , subprogram)
            {
                

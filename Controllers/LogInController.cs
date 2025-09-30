@@ -140,6 +140,7 @@ namespace QMS.Controllers
         [HttpPost]
         public async Task<ActionResult> Login(string Username, string Password)
         {
+           
             int IsSuperAdmun = await _login.CheckSuperAdminIsValid(Username, Password );
             if (IsSuperAdmun == 1)
             {
@@ -293,7 +294,7 @@ namespace QMS.Controllers
         public async Task<ActionResult> Unauthorized( string message)
         {
 
-            ViewBag.ErrorMassge = "An unexpected error occurred. Please try again later.";
+            ViewBag.ErrorMassge = "Evoq says unexpected error occurred. Please try again later.";
             return View();
         }
         public IActionResult DownloadAttachment(string fileName)

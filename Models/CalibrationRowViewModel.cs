@@ -5,6 +5,8 @@
         public string Category { get; set; }
         public string Level { get; set; }
         public string SectionName { get; set; }
+        public string parameters { get; set; }
+        public string subparameters { get; set; }
         public Dictionary<string, CalibrationParticipantData> ParticipantData { get; set; } = new();
     }
 }

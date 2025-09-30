@@ -526,6 +526,8 @@ namespace QMS.Controllers
                     {
                         Category = row["category"].ToString(),
                         Level = row["level"].ToString(),
+                        parameters = row["parameters"].ToString(),
+                        subparameters = row["subparameters"].ToString(),
                         SectionName = row["SectionName"].ToString(),
                     };
                     foreach (var name in participantNames.Prepend(""))

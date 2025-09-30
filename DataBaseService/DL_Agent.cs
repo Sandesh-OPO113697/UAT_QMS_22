@@ -651,7 +651,7 @@ namespace QMS.DataBaseService
             try
             {
                 var emailMessage = new MimeMessage();
-                emailMessage.From.Add(new MailboxAddress("QMS_EMAIL", mailFrom));
+                emailMessage.From.Add(new MailboxAddress("Evoq", mailFrom));
 
                 // Add multiple recipients
                 foreach (var recipientEmail in recipientEmails)

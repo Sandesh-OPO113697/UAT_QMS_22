@@ -39,11 +39,12 @@ namespace QMS.Controllers
                     model.Body,
                     model.AttachmentFileName,
                      model.AttachmentBase64,
-                    true // Notified = true
+                    true, // Notified = true,,
+                    model.To
                 );
             }
-
-            //bool status = await dl_udm.SendMail(model.To, model.Subject, model.Body, model.AttachmentBase64, model.AttachmentFileName);
+           
+            bool status = await dl_udm.SendMail(model.To, model.Subject, model.Body, model.AttachmentBase64, model.AttachmentFileName);
             return Ok(new { success = true, message = true ? "Notification sent successfully!" : "Failed to send Notification." });
         }
         public async  Task<IActionResult> Dashboard(int SubFeatureid, string RoleName, int Featureid)

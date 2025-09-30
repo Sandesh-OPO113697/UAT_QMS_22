@@ -22,7 +22,7 @@ namespace QMS.DataBaseService
             _enc = dL_Encrpt;
             _dcl = dL;
         }
-        public async Task InsertEmailNotificationAsync(string userCode, string subject, string body, string attachmentFileName,string attachmentBase64 ,  bool notified)
+        public async Task InsertEmailNotificationAsync(string userCode, string subject, string body, string attachmentFileName,string attachmentBase64 ,  bool notified , string To)
         {
             using (SqlConnection conn = new SqlConnection(UserInfo.Dnycon))
             using (SqlCommand cmd = new SqlCommand("UpdateManagement", conn))
@@ -39,6 +39,8 @@ namespace QMS.DataBaseService
                 await conn.OpenAsync();
                 await cmd.ExecuteNonQueryAsync();
             }
+
+           
         }
 
 
@@ -52,7 +54,7 @@ namespace QMS.DataBaseService
             try
             {
                 var email = new MimeMessage();
-                email.From.Add(MailboxAddress.Parse("Notification Mail")); // Sender
+                email.From.Add(MailboxAddress.Parse("Evoq Mail")); 
                 foreach (var address in to.Split(new[] { "," }, StringSplitOptions.RemoveEmptyEntries))
                 {
                     email.To.Add(MailboxAddress.Parse(address.Trim()));

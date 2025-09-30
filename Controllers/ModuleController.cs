@@ -305,7 +305,7 @@ namespace QMS.Controllers
                             return RedirectToAction("Dashboard", "UpdateManagement");
                         case "ZTP sign offs":
                             return RedirectToAction("ZtTriggerSignOff", "QAManager");
-                        case "Monitor Form":
+                        case "Monitoring Form":
                             return RedirectToAction("FormBuilder", "ManageForm");
                         default:
                             return View();
@@ -321,7 +321,7 @@ namespace QMS.Controllers
                             return RedirectToAction("Dashboard", "UpdateManagement");
                         case "ZTP":
                             return RedirectToAction("ZtTriggerSignOff", "QAManager");
-                        case "Monitor Form":
+                        case "Monitoring Form":
                             return RedirectToAction("CallMonitor", "Monitor");
                         case "Calibration":
                             return RedirectToAction("ActionOnCalibration", "Calibration");
@@ -340,9 +340,9 @@ namespace QMS.Controllers
                             return RedirectToAction("Dashboard", "QAManager");
                         case "Raise ZT":
                             return RedirectToAction("ZtTriggerSignOff", "QAManager");
-                        case "Monitor Form":
+                        case "Monitoring Form":
                             return RedirectToAction("FormBuilder", "ManageForm");
-                        case "Updates Management":
+                        case "Updates Management":  
                             return RedirectToAction("Dashboard", "UpdateManagement");
                         case "Assessments":
                             return RedirectToAction("Assesmanetdashboard", "Monitor");
@@ -362,7 +362,7 @@ namespace QMS.Controllers
                             return RedirectToAction("Dashboard", "MonitorSupervsior");
                         case "ZTP":
                             return RedirectToAction("ZtTriggerSignOff", "QAManager");
-                        case "Monitor Form":
+                        case "Monitoring Form":
                             return RedirectToAction("CallMonitor", "Monitor");
                         case "Update Management":
                             return RedirectToAction("Dashboard", "UpdateManagement");
